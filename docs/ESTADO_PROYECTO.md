@@ -1,0 +1,66 @@
+# Estado del proyecto · Tan Canela Web
+
+**Plan vendido:** Premium (3.000.000 COP) · **Desarrolla:** Zoryn Digital
+**Versión de código:** 0.1.0 (prototipo funcional completo) · **Última actualización:** 7 dic 2026
+
+> Regla de trabajo: cada entrega nueva actualiza este archivo (estado por módulo) y agrega una entrada en `CHANGELOG.md`. Lo que dependa de credenciales o del cliente va en `PENDIENTES.md`.
+
+## Arquitectura por fases
+
+| Fase | Qué es | Estado |
+|---|---|---|
+| **1 · Prototipo funcional** | Todo el sitio y el panel funcionando en el navegador, datos en `localStorage`. Sirve para validar diseño, flujos y contenido con el cliente. | ✅ Listo |
+| **2 · Backend** | API Node.js + PostgreSQL en Render, imágenes en Bunny.net (lo prometido en la propuesta). `assets/js/store.js` es la única pieza que cambia: sus funciones `TC.db.*` pasan a llamar la API. | ⏳ Por iniciar |
+| **3 · Integraciones** | Pasarela de pagos, correo masivo, IA de Canela, Instagram, Google Reviews, dominio. | ⏳ Necesita credenciales (ver PENDIENTES) |
+| **4 · Lanzamiento** | Borrar datos demo, cargar productos/fotos reales, capacitación, SEO final. | ⏳ |
+
+## Sitio público
+
+| Sección / función | Estado | Notas |
+|---|---|---|
+| Preloader con sol de marca | ✅ | Solo la primera vez por sesión |
+| Menú sticky (se encoge, se oculta al bajar, sección activa) | ✅ | |
+| Barra de progreso de scroll y cursor personalizado | ✅ | Cursor solo en escritorio |
+| **Hero: pared de la tienda** con nicho en arco, estuco, 5 luces de techo, LED, 2 repisas con los 9 productos, cama de granos de café, letrero dorado “Sensorial Bar” | ✅ | Hover/foco ilumina el producto (haz de luz + polvo flotando) y cambia la tarjeta informativa (negro 0.6). Rotación automática si no hay interacción. Parallax con el mouse. En celular: repisas deslizables y tarjeta debajo. |
+| Marquesina animada | ✅ | Editable en panel |
+| Historia del café (columna sticky + pasos que se encienden + cifras animadas) | ✅ | Editable |
+| Tienda con filtros por necesidad, tarjetas 3D con brillo, badges de descuento/stock | ✅ | |
+| Vista rápida de producto con variaciones, galería, stock por variación, pestañas | ✅ | |
+| Ritual Glow & Coffee: scroll horizontal sticky, modo Día/Noche | ✅ | |
+| **Chat Canela**: orbe de partículas que forma el sol al responder y se dispersa cuando escribes; cada respuesta se arma con partículas; burbuja del usuario estalla en partículas | ✅ | Motor local (reglas + asesor de rutina de 3 preguntas + captura de correo). IA real pendiente. |
+| Sensorial Bar con parallax de foto real y etiquetas flotantes | ✅ | |
+| Reseñas (carrusel infinito, resumen estilo Google) | ✅ | Se gestionan desde el panel. Conexión automática pendiente. |
+| Instagram (grid con parallax y hover) | ✅ | Se gestiona desde el panel. Conexión automática pendiente. |
+| Newsletter + footer con logo gigante | ✅ | Registra en CRM |
+| Burbuja de WhatsApp con 3 ondas | ✅ | Número en Ajustes |
+| Carrito (drawer, cantidades, barra de envío gratis, descuentos automáticos y por lote) | ✅ | |
+| Lista de deseos | ✅ | |
+| Pop-up de primera visita (nombre + correo → CRM → cupón) | ✅ | Configurable en Cupones |
+| Checkout 3 pasos (datos, envío/recoger, pago), cupones, validación de stock, confeti | ✅ | Pago en línea en **modo demostración** |
+| Transiciones entre secciones con desvanecidos (sin cortes duros) | ✅ | |
+| Accesibilidad básica (foco, `prefers-reduced-motion`, aria) | ✅ | |
+| SEO base (meta, Open Graph, schema Store) | 🟡 | Falta sitemap, dominio y textos finales |
+
+## Panel de administración (`admin/`)
+
+| Módulo | Estado | Incluye |
+|---|---|---|
+| Acceso | 🟡 | Clave local. Con backend pasa a usuarios con contraseña cifrada. |
+| **Dashboard** | ✅ | Fondo: foto real de la tienda mejorada (contraste, color, luces animadas, Ken Burns) + contenedores negros 0.6. KPIs con tendencia, gráfica interactiva 30 días (ventas/pedidos/visitas), más vendidos, pedidos recientes, alertas de stock, origen de clientes, actividad. |
+| Pedidos | ✅ | Filtros por estado, búsqueda, detalle, cambio de estado (cancelar devuelve stock), WhatsApp/correo, CSV. |
+| **Productos** | ✅ | CRUD, duplicar, varias fotos (subir/arrastrar, optimización automática, ordenar, principal), ilustración de envase configurable, **variaciones propias** (biblioteca reutilizable + crear nuevas), combinaciones con precio/SKU/stock, stock simple, inventario por SKU con entradas/salidas y motivo, historial de movimientos, alertas de stock mínimo. |
+| **CRM** | ✅ | Ficha por cliente con línea de tiempo (registro, vistas, carrito, deseos, chat, compras, emails), etiquetas, notas, segmentos automáticos (VIP, nuevos, sin compra, carrito abandonado, recompra, inactivos), selección múltiple, CSV. **Email marketing en lote** con 6 plantillas sugeridas según segmento (3 variantes c/u), variables `{{nombre}} {{cupon}} {{producto}} {{envio}} {{ciudad}}`, cupón incluido, vista previa personalizada, historial de campañas. Envío real pendiente de proveedor. |
+| **Cupones** | ✅ | % / valor fijo / envío gratis, mínimo, usos, vigencia, uno por cliente, activar/pausar. Configuración del pop-up de primera visita. |
+| **Descuentos** | ✅ | Por productos, categoría o toda la tienda; por lote (mínimo de unidades); vigencia; vista previa de precios. |
+| **Contenido** | ✅ | Inicio, marquesina, historia, Sensorial Bar, reseñas Google, publicaciones de Instagram, ajustes (WhatsApp, Instagram, dirección, horario, envíos, endpoints, clave). |
+| **Versiones** | ✅ | Cada cambio sube la versión del sitio (v1.0.x), queda en el historial con autor y fecha, y se puede **restaurar** el estado anterior. Respaldo/importación JSON, borrar datos demo, restablecer. |
+
+## Datos de demostración
+
+12 clientes y 34 pedidos ficticios para que el panel se vea vivo. **Borrar antes de lanzar** (Versiones → Respaldos y datos). Los precios de los productos son de referencia y deben confirmarse.
+
+## Verificación realizada (7 dic 2026)
+
+- Recorrido completo en Chromium (escritorio 1440 px y móvil 390 px) sin errores de consola.
+- Flujo probado: pop-up → cupón → agregar productos (simple y con variación) → carrito con descuento por lote → checkout → pedido #1034 creado, stock descontado, cliente con línea de tiempo completa en CRM.
+- Panel: todos los módulos cargan; edición de producto con variaciones guarda y crea versión; campaña de email registrada en historial; restauración disponible.

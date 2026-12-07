@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Finalizar compra · Tan Canela</title>
+  <meta name="robots" content="noindex">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300;1,400&family=Jost:wght@300;400;500&family=Source+Code+Pro:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/site.css">
+</head>
+<body class="co-page">
+<div class="progress" id="progress"></div>
+<div class="cursor" id="cursor"></div><div class="cursor-ring" id="cursorRing"></div>
+<header class="nav scrolled" id="nav">
+  <div class="wrap">
+    <a href="index.html" class="brand"><span data-sun></span><b>tancanela</b></a>
+    <div class="mono" style="color:var(--cream);font-size:.62rem">🔒 Compra segura</div>
+    <div class="nav-actions"><a href="index.html#tienda" class="btn btn-ghost btn-sm">← Seguir comprando</a></div>
+  </div>
+</header>
+
+<section class="co-hero">
+  <div class="wrap">
+    <div class="mono" style="color:var(--gold-2)">Checkout</div>
+    <h1 class="h2" style="font-size:clamp(2.6rem,6vw,5rem)">Casi es <em>tuyo</em></h1>
+  </div>
+</section>
+
+<div class="wrap co-grid" id="coGrid">
+  <div class="panel">
+    <div class="co-steps"><span class="done"><i></i></span><span><i></i></span><span><i></i></span></div>
+
+    <form class="co-step on" data-step="1" id="s1">
+      <h3>1. Tus datos</h3>
+      <div class="row2">
+        <label class="field"><span>Nombre completo</span><input name="name" required autocomplete="name"></label>
+        <label class="field"><span>Correo electrónico</span><input name="email" type="email" required autocomplete="email"></label>
+      </div>
+      <div class="row2">
+        <label class="field"><span>Celular</span><input name="phone" required inputmode="tel" pattern="[0-9 +]{7,15}" autocomplete="tel"></label>
+        <label class="field"><span>Documento (para factura)</span><input name="doc" inputmode="numeric"></label>
+      </div>
+      <label style="display:flex;gap:.5rem;font-size:.8rem;color:#6e5d4f;margin:.6rem 0 1.2rem"><input type="checkbox" name="consent" checked> Quiero recibir rituales y beneficios por correo.</label>
+      <button class="btn btn-dark">Continuar al envío <span class="arrow">→</span></button>
+    </form>
+
+    <form class="co-step" data-step="2" id="s2">
+      <h3>2. Envío</h3>
+      <div class="pay-opts" style="margin-bottom:1rem">
+        <label class="pay-opt on"><input type="radio" name="delivery" value="envio" checked><div><b>Envío a domicilio</b><small>Toda Colombia · 2 a 5 días hábiles</small></div></label>
+        <label class="pay-opt"><input type="radio" name="delivery" value="recoger"><div><b>Recoger en el Sensorial Bar</b><small data-setting="address"></small></div></label>
+      </div>
+      <div id="addrFields">
+        <div class="row2">
+          <label class="field"><span>Departamento</span><select name="dept"><option>Caldas</option><option>Risaralda</option><option>Quindío</option><option>Antioquia</option><option>Cundinamarca</option><option>Valle del Cauca</option><option>Otro</option></select></label>
+          <label class="field"><span>Ciudad</span><input name="city" required value="Manizales"></label>
+        </div>
+        <label class="field"><span>Dirección</span><input name="address" required placeholder="Calle, carrera, número, apto"></label>
+        <label class="field"><span>Indicaciones (opcional)</span><textarea name="notes" rows="2"></textarea></label>
+      </div>
+      <div style="display:flex;gap:.6rem;margin-top:1rem"><button type="button" class="btn btn-line" data-back="1">← Atrás</button><button class="btn btn-dark">Continuar al pago <span class="arrow">→</span></button></div>
+    </form>
+
+    <form class="co-step" data-step="3" id="s3">
+      <h3>3. Pago</h3>
+      <div class="pay-opts">
+        <label class="pay-opt on"><input type="radio" name="pay" value="Pasarela en línea" checked><div><b>Tarjeta, PSE, Nequi</b><small>Pasarela segura (Wompi / Mercado Pago) · <i>modo demostración</i></small></div></label>
+        <label class="pay-opt"><input type="radio" name="pay" value="Transferencia"><div><b>Transferencia bancaria</b><small>Te enviamos los datos y confirmas con el comprobante</small></div></label>
+        <label class="pay-opt"><input type="radio" name="pay" value="Pago en tienda"><div><b>Pago en el Sensorial Bar</b><small>Solo si recoges en tienda</small></div></label>
+      </div>
+      <p style="font-size:.78rem;color:#85725f;margin-top:1rem">Al confirmar aceptas los términos y la política de tratamiento de datos de Tan Canela.</p>
+      <div style="display:flex;gap:.6rem;margin-top:1rem;flex-wrap:wrap"><button type="button" class="btn btn-line" data-back="2">← Atrás</button><button class="btn btn-dark" id="payBtn">Confirmar y pagar <span class="arrow">→</span></button></div>
+    </form>
+
+    <div class="co-step" data-step="4" id="s4"></div>
+  </div>
+
+  <aside class="summary panel" id="summary"></aside>
+</div>
+
+<a class="wa" data-wa target="_blank" rel="noopener" aria-label="WhatsApp"><span class="wave"></span><span class="wave"></span><span class="wave"></span><svg viewBox="0 0 32 32" fill="currentColor"><path d="M16 3a13 13 0 0 0-11.2 19.6L3 29l6.6-1.7A13 13 0 1 0 16 3zm5.9 15.7c-.3-.2-1.9-.9-2.2-1-.3-.1-.5-.2-.7.2-.2.3-.8 1-1 1.2-.2.2-.4.2-.7 0-.3-.2-1.4-.5-2.6-1.6-1-.9-1.6-1.9-1.8-2.2-.2-.3 0-.5.1-.7l.5-.6c.2-.2.2-.3.3-.6.1-.2 0-.4 0-.6l-1-2.4c-.3-.6-.5-.5-.7-.5h-.6c-.2 0-.6.1-.9.4-.3.3-1.2 1.1-1.2 2.8s1.2 3.2 1.4 3.5c.2.2 2.4 3.7 5.8 5.1 2.8 1.1 3.4.9 4 .8.6-.1 1.9-.8 2.2-1.5.3-.7.3-1.4.2-1.5-.1-.2-.3-.2-.6-.4z"/></svg><span class="wa-tip">¿Dudas con tu compra?</span></a>
+<div class="overlay" id="overlay"></div>
+<div class="toasts" id="toasts"></div>
+
+<script src="assets/js/store.js"></script>
+<script src="assets/js/art.js"></script>
+<script src="assets/js/common.js"></script>
+<script src="assets/js/checkout.js"></script>
+</body>
+</html>

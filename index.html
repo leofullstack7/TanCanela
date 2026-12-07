@@ -1,0 +1,300 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Tan Canela · Cosmética natural con café · Manizales</title>
+  <meta name="description" content="Tan Canela: cosmética natural colombiana con el café como protagonista. Sérums, brumas, contorno de ojos, protector solar y el kit Glow & Coffee. Sensorial Bar en Manizales.">
+  <meta property="og:title" content="Tan Canela · Bajo el sol">
+  <meta property="og:description" content="Tu piel, como el mejor café: intensa, radiante y llena de vida.">
+  <meta property="og:image" content="assets/img/sensorial-bar.jpg">
+  <meta name="theme-color" content="#1B130F">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400&family=Jost:wght@300;400;500&family=Source+Code+Pro:wght@300;400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/site.css">
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"Store","name":"Tan Canela","address":"Edificio Arcobaleno, Manizales, Caldas","sameAs":["https://instagram.com/tan_canela"]}</script>
+</head>
+<body>
+
+<!-- Preloader -->
+<div class="preloader" id="preloader">
+  <div class="pl-inner">
+    <div id="plSun"></div>
+    <div class="pl-word"><span>tancanela</span></div>
+    <div class="pl-sub mono">bajo el sol</div>
+  </div>
+</div>
+
+<div class="progress" id="progress"></div>
+<div class="cursor" id="cursor"></div><div class="cursor-ring" id="cursorRing"></div>
+
+<!-- Menú sticky -->
+<header class="nav" id="nav">
+  <div class="wrap">
+    <a href="#inicio" class="brand" aria-label="Tan Canela, inicio"><span data-sun></span><b>tancanela</b></a>
+    <nav class="nav-links" id="navLinks">
+      <a href="#inicio" class="active">Inicio</a>
+      <a href="#historia">El café</a>
+      <a href="#tienda">Tienda</a>
+      <a href="#ritual">Ritual</a>
+      <a href="#canela">Canela</a>
+      <a href="#bar">Sensorial Bar</a>
+    </nav>
+    <div class="nav-actions">
+      <button class="icon-btn" data-open="wish" aria-label="Lista de deseos">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/></svg>
+        <span class="count" data-count="wish">0</span>
+      </button>
+      <button class="icon-btn" data-open="cart" aria-label="Carrito">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M5 8h14l-1.2 11.2a2 2 0 0 1-2 1.8H8.2a2 2 0 0 1-2-1.8z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/></svg>
+        <span class="count" data-count="cart">0</span>
+      </button>
+      <button class="icon-btn burger" id="burger" aria-label="Menú">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M4 8h16M4 16h16"/></svg>
+      </button>
+    </div>
+  </div>
+</header>
+
+<main>
+  <!-- ===================== HERO: la pared de la tienda ===================== -->
+  <section class="hero" id="inicio">
+    <div class="cave" id="cave">
+      <div class="cave-layer cave-wall" data-depth="6"></div>
+      <div class="cave-layer cave-tex plaster-tex" data-depth="6"></div>
+      <div class="cave-layer" data-depth="10"><div class="niche"><div class="niche-led"></div></div></div>
+      <div class="cave-layer" data-depth="10"><div class="beans" id="beans"></div></div>
+    </div>
+    <div class="ceiling" id="ceiling"></div>
+    <div id="beams"></div>
+    <div class="sign" id="sign">
+      <div class="s1 gold-text">tancanela<sup style="font-size:.35em">®</sup></div>
+      <div class="s2 gold-text">SENSORIAL BAR</div>
+    </div>
+    <div class="shelves" id="shelves">
+      <div class="shelf s-top"><div class="shelf-items" data-shelf="0"></div><div class="plank"></div></div>
+      <div class="shelf s-bottom"><div class="shelf-items" data-shelf="1"></div><div class="plank"></div></div>
+    </div>
+    <canvas class="dust" id="dust"></canvas>
+    <div class="hero-vignette"></div>
+
+    <article class="info-card" id="infoCard" aria-live="polite">
+      <div class="swap">
+        <div class="ic-cat mono" data-ic="cat"></div>
+        <h3 data-ic="name"></h3>
+        <div class="ic-sub" data-ic="sub"></div>
+        <p data-ic="desc"></p>
+        <div class="ic-ings" data-ic="ings"></div>
+      </div>
+      <div class="ic-foot">
+        <div class="ic-price swap" data-ic="price"></div>
+        <button class="btn btn-light btn-sm" data-ic="add">Agregar <span class="arrow">→</span></button>
+      </div>
+    </article>
+
+    <div class="hero-copy">
+      <div class="wrap">
+        <div>
+          <div class="eyebrow mono" data-content="hero.eyebrow"></div>
+          <h1 id="heroTitle"></h1>
+        </div>
+        <div>
+          <p data-content="hero.subtitle"></p>
+          <div style="display:flex;gap:.8rem;flex-wrap:wrap;align-items:center">
+            <a href="#tienda" class="btn btn-light"><span data-content="hero.cta"></span> <span class="arrow">→</span></a>
+            <span class="hero-hint mono" style="font-size:.6rem"><span class="mouse"></span> scroll</span>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="hero-fade"></div>
+  </section>
+
+  <!-- Marquesina -->
+  <div class="marquee"><div class="marquee-track" id="marquee"></div></div>
+
+  <!-- ===================== Historia (sticky) ===================== -->
+  <section class="section dark story" id="historia">
+    <div class="wrap">
+      <div class="story-grid">
+        <div class="story-sticky">
+          <div class="mono reveal" style="color:var(--gold-2)">01 · Origen</div>
+          <h2 class="h2 reveal" data-d="1" id="storyTitle"></h2>
+          <p class="reveal" data-d="2" data-content="story.text"></p>
+          <div class="story-photo mask-reveal"><img src="assets/img/tienda-nicho.jpg" alt="Nicho de la tienda Tan Canela con granos de café" data-parallax="0.12"></div>
+        </div>
+        <div style="position:relative">
+          <svg class="bean-orbit" viewBox="0 0 200 200" id="beanOrbit"></svg>
+          <div class="steps" id="steps"></div>
+          <div class="stats" id="stats"></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== Tienda ===================== -->
+  <section class="section shop" id="tienda">
+    <div class="wrap shop-top">
+      <div class="section-head">
+        <div>
+          <div class="mono reveal" style="color:var(--roast)">02 · Tienda</div>
+          <h2 class="reveal" data-d="1">Fórmulas con <em>alma de café</em></h2>
+        </div>
+        <div class="filters reveal" data-d="2" id="filters"></div>
+      </div>
+      <div class="grid" id="grid"></div>
+    </div>
+  </section>
+
+  <!-- ===================== Ritual (sticky horizontal) ===================== -->
+  <section class="ritual" id="ritual">
+    <div class="ritual-pin">
+      <div class="wrap ritual-head">
+        <div>
+          <div class="mono">03 · Ritual Glow &amp; Coffee</div>
+          <h2 class="h2">Tu rutina, <em id="ritualWord">bajo el sol</em></h2>
+        </div>
+        <div class="ritual-toggle" id="ritualToggle"><span class="pill"></span><button class="on" data-mode="day">☀ Día</button><button data-mode="night">☾ Noche</button></div>
+      </div>
+      <div class="ritual-track" id="ritualTrack"></div>
+      <div class="ritual-progress"><i id="ritualBar"></i></div>
+    </div>
+  </section>
+
+  <!-- ===================== Chat Canela ===================== -->
+  <section class="section canela dark fade-top" id="canela" style="--from:var(--paper)">
+    <div class="wrap canela-grid">
+      <div class="canela-intro">
+        <div class="mono" style="color:var(--gold-2)">04 · Asesoría 24/7</div>
+        <h2 class="canela-title" id="canelaTitle">Canela</h2>
+        <div class="canela-orb"><canvas id="orb"></canvas></div>
+        <p>Soy tu asesora de piel. Cuéntame qué te gustaría cuidar y te recomiendo la rutina ideal. También resuelvo dudas de envíos, pagos y de nuestra tienda.</p>
+        <p class="mono" style="font-size:.6rem;opacity:.5;margin-top:1.5rem">Orientación cosmética · no reemplaza la valoración dermatológica</p>
+      </div>
+      <div class="chat" id="chat">
+        <div class="chat-head">
+          <div class="chat-avatar"></div>
+          <div><b>Canela</b><small>En línea · responde al instante</small></div>
+          <button class="close" id="chatReset" title="Nueva conversación" style="margin-left:auto;color:var(--cream)">↺</button>
+        </div>
+        <div class="chat-body" id="chatBody"></div>
+        <div class="chips" id="chatChips"></div>
+        <form class="chat-form" id="chatForm" autocomplete="off">
+          <input id="chatInput" placeholder="Escribe aquí… ej: tengo manchas" aria-label="Mensaje para Canela">
+          <button type="submit" aria-label="Enviar"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 12h15M13 6l6 6-6 6"/></svg></button>
+        </form>
+        <canvas class="chat-fx" id="chatFx"></canvas>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== Sensorial Bar ===================== -->
+  <section class="bar" id="bar">
+    <div class="bar-bg" id="barBg" style="background-image:url('assets/img/sensorial-bar.jpg')"></div>
+    <span class="float-tag" style="left:8%;top:22%">Estuco artesanal</span>
+    <span class="float-tag" style="right:10%;top:30%;animation-delay:1.5s">Luz cálida</span>
+    <span class="float-tag" style="right:22%;bottom:18%;animation-delay:3s">Aroma a café</span>
+    <div class="wrap">
+      <div>
+        <div class="mono reveal" style="color:var(--gold-2)">05 · Visítanos</div>
+        <h2 class="h2 reveal" data-d="1" data-content="bar.title"></h2>
+        <p class="reveal" data-d="2" style="max-width:44ch;color:rgba(246,239,228,.85)" data-content="bar.text"></p>
+      </div>
+      <div class="bar-card reveal" data-d="2">
+        <div class="mono" style="color:var(--gold-2)">Tienda física</div>
+        <dl>
+          <dt class="mono">Dónde</dt><dd data-setting="address"></dd>
+          <dt class="mono">Horario</dt><dd data-setting="hours"></dd>
+          <dt class="mono">Escríbenos</dt><dd data-setting="email"></dd>
+        </dl>
+        <div style="display:flex;gap:.6rem;flex-wrap:wrap">
+          <a class="btn btn-light" id="mapsLink" target="_blank" rel="noopener">Cómo llegar <span class="arrow">→</span></a>
+          <a class="btn btn-ghost" data-wa target="_blank" rel="noopener">WhatsApp</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== Reseñas Google ===================== -->
+  <section class="section reviews" id="resenas">
+    <div class="wrap">
+      <div class="section-head">
+        <div>
+          <div class="mono reveal" style="color:var(--gold-2)">06 · Lo que dicen</div>
+          <h2 class="reveal" data-d="1">Belleza <em>real</em>, voces reales</h2>
+        </div>
+        <a class="g-summary reveal" data-d="2" id="gSummary" target="_blank" rel="noopener"></a>
+      </div>
+    </div>
+    <div style="overflow:hidden;position:relative;z-index:2"><div class="rev-track" id="revTrack"></div></div>
+  </section>
+
+  <!-- ===================== Instagram ===================== -->
+  <section class="section insta fade-bottom" id="instagram">
+    <div class="wrap">
+      <div class="section-head">
+        <div>
+          <div class="mono reveal" style="color:var(--roast)">07 · Comunidad</div>
+          <h2 class="reveal" data-d="1">Síguenos en <em id="igHandle">@tan_canela</em></h2>
+        </div>
+        <a class="btn btn-line reveal" data-d="2" id="igLink" target="_blank" rel="noopener">Ver Instagram <span class="arrow">→</span></a>
+      </div>
+      <div class="ig-grid" id="igGrid"></div>
+    </div>
+  </section>
+</main>
+
+<footer class="footer">
+  <div class="wrap">
+    <div class="news">
+      <div>
+        <div class="mono" style="color:var(--gold-2)">Club bajo el sol</div>
+        <h2 class="h2" style="font-size:clamp(2rem,4vw,3.4rem)">Rituales, lanzamientos y <em>beneficios</em> en tu correo</h2>
+      </div>
+      <form id="newsForm">
+        <input type="email" required placeholder="tu@correo.com" aria-label="Correo">
+        <button class="btn btn-light btn-sm">Unirme</button>
+      </form>
+    </div>
+    <div class="foot-grid">
+      <div><a href="#inicio" class="brand" style="display:inline-flex"><span data-sun></span><b>tancanela</b></a><p style="color:rgba(246,239,228,.6);max-width:36ch">Cosmética natural colombiana con el café como protagonista. Hecho con amor en Manizales.</p></div>
+      <div><h5 class="mono">Tienda</h5><a href="#tienda">Productos</a><a href="#ritual">Rutinas</a><a href="#" data-open="wish">Lista de deseos</a><a href="#" data-open="cart">Carrito</a></div>
+      <div><h5 class="mono">Ayuda</h5><a href="#canela">Habla con Canela</a><a href="#" data-wa>WhatsApp</a><a href="#bar">Tienda física</a></div>
+      <div><h5 class="mono">Síguenos</h5><a href="#" id="igFoot" target="_blank" rel="noopener">Instagram</a><a href="#resenas">Reseñas</a><a href="admin/">Panel admin</a></div>
+    </div>
+    <div class="giant">tancanela</div>
+    <div class="legal"><span>© <span id="year"></span> Tan Canela · Todos los derechos reservados</span><span>Sitio v<span id="siteVersion"></span> · Desarrollado por Zoryn Digital</span></div>
+  </div>
+</footer>
+
+<!-- Burbujas flotantes -->
+<a href="#canela" class="canela-fab" title="Habla con Canela" aria-label="Habla con Canela">C</a>
+<a class="wa" data-wa target="_blank" rel="noopener" aria-label="Escríbenos por WhatsApp">
+  <span class="wave"></span><span class="wave"></span><span class="wave"></span>
+  <svg viewBox="0 0 32 32" fill="currentColor"><path d="M16 3a13 13 0 0 0-11.2 19.6L3 29l6.6-1.7A13 13 0 1 0 16 3zm0 23.7c-2 0-4-.6-5.7-1.6l-.4-.2-3.9 1 1-3.8-.3-.4A10.7 10.7 0 1 1 16 26.7zm5.9-8c-.3-.2-1.9-.9-2.2-1-.3-.1-.5-.2-.7.2-.2.3-.8 1-1 1.2-.2.2-.4.2-.7 0-.3-.2-1.4-.5-2.6-1.6-1-.9-1.6-1.9-1.8-2.2-.2-.3 0-.5.1-.7l.5-.6c.2-.2.2-.3.3-.6.1-.2 0-.4 0-.6l-1-2.4c-.3-.6-.5-.5-.7-.5h-.6c-.2 0-.6.1-.9.4-.3.3-1.2 1.1-1.2 2.8s1.2 3.2 1.4 3.5c.2.2 2.4 3.7 5.8 5.1 2.8 1.1 3.4.9 4 .8.6-.1 1.9-.8 2.2-1.5.3-.7.3-1.4.2-1.5-.1-.2-.3-.2-.6-.4z"/></svg>
+  <span class="wa-tip">¿Hablamos? ☀️</span>
+</a>
+
+<!-- Capas: overlay, carrito, deseos, modal, bienvenida -->
+<div class="overlay" id="overlay"></div>
+<aside class="drawer" id="cartDrawer" aria-label="Carrito">
+  <div class="drawer-head"><h3>Tu carrito</h3><button class="close" data-close>✕</button></div>
+  <div class="drawer-body" id="cartBody"></div>
+  <div class="drawer-foot" id="cartFoot"></div>
+</aside>
+<aside class="drawer" id="wishDrawer" aria-label="Lista de deseos">
+  <div class="drawer-head"><h3>Lista de deseos</h3><button class="close" data-close>✕</button></div>
+  <div class="drawer-body" id="wishBody"></div>
+</aside>
+<div class="modal" id="modal"><div class="modal-box" id="modalBox"></div></div>
+<div class="welcome" id="welcome"><div class="welcome-box" id="welcomeBox"></div></div>
+<div class="toasts" id="toasts"></div>
+
+<script src="assets/js/store.js"></script>
+<script src="assets/js/art.js"></script>
+<script src="assets/js/common.js"></script>
+<script src="assets/js/home.js"></script>
+<script src="assets/js/canela.js"></script>
+</body>
+</html>
