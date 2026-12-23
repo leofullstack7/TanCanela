@@ -600,6 +600,31 @@ input, textarea, select { font: inherit; color: inherit; }
 @keyframes rotateSlow2 { to { transform: rotate(360deg); } }
 @media (max-width: 900px) { .co-grid { grid-template-columns: 1fr; } .summary { position: relative; top: 0; } .row2 { grid-template-columns: 1fr; } }
 
+/* Celular internacional (prefijo + número) */
+.phone-intl { display: flex; gap: .45rem; align-items: stretch; width: 100%; }
+.phone-intl__cc {
+  flex: 0 0 auto;
+  min-width: 6.2rem;
+  padding: .75rem .55rem;
+  border-radius: 12px;
+  border: 1px solid rgba(43, 33, 27, .18);
+  background: #fff;
+  font-family: var(--mono, system-ui);
+  font-size: .78rem;
+  cursor: pointer;
+}
+.phone-intl__num {
+  flex: 1;
+  min-width: 0;
+  padding: .75rem 1rem;
+  border-radius: 12px;
+  border: 1px solid rgba(43, 33, 27, .18);
+  background: #fff;
+  outline: none;
+}
+.phone-intl__num:focus, .phone-intl__cc:focus { border-color: var(--ink); box-shadow: 0 0 0 3px rgba(43, 33, 27, .08); }
+.phone-intl__num:invalid:not(:placeholder-shown) { border-color: #c45a4a; }
+
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; scroll-behavior: auto !important; }
 }

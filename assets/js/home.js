@@ -6,7 +6,7 @@
 (function () {
   'use strict';
   var db = TC.db, art = TC.art, $ = TC.$, $$ = TC.$$, esc = TC.esc, money = db.money;
-  var D = db.raw(), C = D.content;
+  var D, C;
   var isTouch = matchMedia('(hover: none)').matches;
 
   /* ---------------- Contenido editable ---------------- */
@@ -323,16 +323,20 @@
   }
 
   /* ---------------- Arranque ---------------- */
-  bindContent();
-  preloader();
-  TC.initCommon();
-  heroInit();
-  storyInit();
-  shopInit();
-  ritualInit();
-  barInit();
-  reviewsInit();
-  instaInit();
-  TC.observeReveal();
-  TC.refreshShop = renderGrid;
+  function boot() {
+    D = db.raw(); C = D.content;
+    bindContent();
+    preloader();
+    TC.initCommon();
+    heroInit();
+    storyInit();
+    shopInit();
+    ritualInit();
+    barInit();
+    reviewsInit();
+    instaInit();
+    TC.observeReveal();
+    TC.refreshShop = renderGrid;
+  }
+  (TC.dbReady || Promise.resolve()).then(boot);
 })();

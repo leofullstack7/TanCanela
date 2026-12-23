@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="es-CO">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#191510">
+  <title>Tan Canela · La terraza de Manizales</title>
+  <link rel="preload" as="image" href="./assets/hero-manizales/terraza-nocturna.webp">
+  <link rel="stylesheet" href="./assets/css/site.css">
+  <link rel="stylesheet" href="./assets/css/home-manizales.css">
+  <script defer src="./assets/js/store.js"></script>
+  <script defer src="./assets/js/art.js"></script>
+  <script defer src="./assets/js/common.js"></script>
+  <script defer src="./assets/js/home-manizales.js"></script>
+</head>
+<body class="terrace">
+  <header class="terrace-nav">
+    <span class="terrace-nav-place">Manizales, Colombia</span>
+    <a class="terrace-logo" href="./index2.html" aria-label="Tan Canela, inicio">tan canela</a>
+    <nav aria-label="Navegación principal">
+      <a href="#rituales">Rituales</a>
+      <a href="./legacy-home.html#tienda" data-terrace-shop>Tienda</a>
+      <button class="terrace-nav-bag" type="button" data-open="cart">Bolsa <span data-count="cart">0</span></button>
+    </nav>
+  </header>
+
+  <main>
+    <section aria-label="Productos Tan Canela" class="terrace-hero" id="recorrido-nocturno">
+      <div class="terrace-stage" data-period="day">
+        <div class="terrace-scene" aria-hidden="true">
+          <img class="terrace-day" src="./assets/hero-manizales/terraza-dia-bruma.webp" alt="" width="1672" height="941" fetchpriority="high">
+        </div>
+        <div class="terrace-period" role="group" aria-label="Iluminación de la terraza">
+          <button type="button" data-time="day" aria-pressed="true">Día</button>
+          <button type="button" data-time="night" aria-pressed="false">Noche</button>
+        </div>
+        <div class="terrace-hotspots" role="group" aria-label="Productos sobre la mesa">
+          <button type="button" data-spot="0" aria-controls="terrace-product" aria-expanded="false" aria-label="Fotoprotector mineral" style="--x:22%;--top:35%;--bottom:89%"></button>
+          <button type="button" data-spot="1" aria-controls="terrace-product" aria-expanded="false" aria-label="Aurora Boreal" style="--x:36%;--top:37%;--bottom:85%"></button>
+          <button type="button" data-spot="2" aria-controls="terrace-product" aria-expanded="false" aria-label="Sérum de vitamina C Pomelo" style="--x:50%;--top:27%;--bottom:91%"></button>
+          <button type="button" data-spot="3" aria-controls="terrace-product" aria-expanded="false" aria-label="Perfume Mist Rosas Brisa Fresca" style="--x:64%;--top:29%;--bottom:86%"></button>
+          <button type="button" data-spot="4" aria-controls="terrace-product" aria-expanded="false" aria-label="Brillo Coral" style="--x:79%;--top:40%;--bottom:90%"></button>
+        </div>
+        <article class="terrace-card" id="terrace-product" hidden>
+          <button type="button" class="terrace-close" aria-label="Cerrar ficha">×</button>
+          <p class="terrace-kicker" data-product-type></p>
+          <h2 data-product-name></h2>
+          <p class="terrace-description" data-product-description></p>
+          <div class="terrace-card-footer">
+            <span data-product-price></span>
+            <a class="terrace-action" data-product-buy href="./legacy-home.html#tienda">Ver tienda <span aria-hidden="true">↗</span></a>
+          </div>
+        </article>
+        <a class="terrace-scroll" href="#rituales" data-terrace-next><span>Explora los rituales</span> <span aria-hidden="true">↓</span></a>
+        <video class="terrace-journey-video" muted playsinline preload="none" aria-hidden="true" data-journey-clip="night" data-src="./assets/hero-manizales/recorrido-directo-1080.mp4"></video>
+        <video class="terrace-journey-video" muted playsinline preload="none" aria-hidden="true" data-journey-clip="night" data-reverse data-src="./assets/hero-manizales/recorrido-reversa-1080.mp4"></video>
+        <video class="terrace-journey-video" muted playsinline preload="none" aria-hidden="true" data-journey-clip="day" data-src="./assets/hero-manizales/recorrido-bruma-dia-1080.mp4"></video>
+        <video class="terrace-journey-video" muted playsinline preload="none" aria-hidden="true" data-journey-clip="day" data-reverse data-src="./assets/hero-manizales/recorrido-bruma-dia-reversa-1080.mp4"></video>
+        <div class="terrace-journey" data-journey="night" hidden>
+          <img class="terrace-journey-still" src="./assets/hero-manizales/contorno-nocturno.webp" width="1280" height="720" alt="" loading="lazy">
+          <article class="terrace-journey-product" id="contorno-nocturno">
+            <div class="terrace-journey-packshot">
+              <img src="./assets/hero-manizales/tubo-contorno-ojos.webp" width="253" height="760" alt="Tubo blanco de contorno de ojos Tan Canela">
+            </div>
+            <div class="terrace-journey-info">
+              <p class="terrace-kicker">Tan Canela · 15 ml</p>
+              <h2>Contorno de ojos</h2>
+              <p class="terrace-journey-description">Cuidado nocturno para el contorno de ojos.</p>
+              <p class="terrace-journey-price" data-journey-price hidden></p>
+              <a class="terrace-action" data-journey-buy href="./legacy-home.html#tienda">Comprar <span aria-hidden="true">↗</span></a>
+              <button class="terrace-journey-back" type="button">Volver a la terraza</button>
+            </div>
+          </article>
+        </div>
+        <div class="terrace-journey" data-journey="day" hidden>
+          <img class="terrace-journey-still" src="./assets/hero-manizales/bruma-dia.webp" width="1672" height="941" alt="" loading="lazy">
+          <article class="terrace-journey-product" id="bruma-de-dia">
+            <div class="terrace-journey-packshot">
+              <img src="./assets/hero-manizales/bruma-rosas-envase.webp" alt="Frasco rosa de la bruma Rosas Brisa Fresca" loading="lazy">
+            </div>
+            <div class="terrace-journey-info">
+              <p class="terrace-kicker">Perfume Mist · 125 ml</p>
+              <h2>Rosas Brisa Fresca</h2>
+              <p class="terrace-journey-description">Bruma perfumada con aroma a rosas.</p>
+              <p class="terrace-journey-price" data-journey-price hidden></p>
+              <a class="terrace-action" data-journey-buy href="https://www.instagram.com/tan_canela/" target="_blank" rel="noopener">Pedir por Instagram <span aria-hidden="true">↗</span></a>
+              <button class="terrace-journey-back" type="button">Volver a la terraza</button>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="terrace-ritual" id="rituales" aria-labelledby="ritual-title">
+      <div class="terrace-ritual-copy">
+        <p class="terrace-kicker">Rituales Tan Canela</p>
+        <h2 id="ritual-title">A tu ritmo.</h2>
+        <div class="terrace-ritual-options" role="group" aria-label="Elige un ritual">
+          <button type="button" data-ritual="day" aria-pressed="true">Mañana</button>
+          <button type="button" data-ritual="night" aria-pressed="false">Noche</button>
+          <button type="button" data-ritual="scent" aria-pressed="false">Fragancias</button>
+        </div>
+        <div class="terrace-ritual-detail" aria-live="polite">
+          <h3>Empieza con luz</h3>
+          <p>Descubre el sérum de vitamina C Pomelo y el fotoprotector mineral SPF 50+.</p>
+        </div>
+        <a class="terrace-ritual-link" href="#recorrido-nocturno">Descubrir en la terraza <span aria-hidden="true">↑</span></a>
+      </div>
+      <div class="terrace-ritual-image" data-ritual-image="day"></div>
+    </section>
+  </main>
+  <footer class="terrace-footer"><span>Tan Canela · Manizales</span><a href="./legacy-home.html#tienda">Ver toda la tienda ↗</a></footer>
+
+  <div class="overlay" id="overlay"></div>
+  <aside class="drawer" id="cartDrawer" aria-label="Tu bolsa">
+    <div class="drawer-head"><h3>Tu bolsa</h3><button type="button" class="close" data-close aria-label="Cerrar bolsa">×</button></div>
+    <div class="drawer-body" id="cartBody"></div>
+    <div class="drawer-foot" id="cartFoot"></div>
+  </aside>
+  <div class="modal" id="modal"><div class="modal-box" id="modalBox"></div></div>
+  <div class="toasts" id="toasts" role="status"></div>
+</body>
+</html>

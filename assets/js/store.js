@@ -252,20 +252,42 @@
   }
 
   /* ------------------------------------------------------------------ */
-  /* Persistencia                                                        */
+  /* Persistencia (localStorage · API Postgres vía Next.js)             */
   /* ------------------------------------------------------------------ */
   var DB = null;
   var listeners = [];
+  var apiMode = typeof window !== 'undefined' && (window.__TC_DATA_MODE === 'api' || (window.location.protocol !== 'file:' && !/\blocal=1\b/.test(window.location.search || '')));
+  var syncTimer = null;
 
   function load() {
+    if (DB && DB.meta) return DB;
+    if (apiMode) {
+      if (!DB || !DB.meta) DB = seed();
+      return DB;
+    }
     try { var raw = localStorage.getItem(KEY); if (raw) DB = JSON.parse(raw); } catch (e) { DB = null; }
     if (!DB || !DB.meta) { DB = seed(); persist(); }
     return DB;
   }
+  function pushApiSync() {
+    if (!apiMode || !window.__TC_ADMIN_SYNC || !DB) return;
+    clearTimeout(syncTimer);
+    syncTimer = setTimeout(function () {
+      fetch('/api/admin/db-sync', {
+        method: 'PUT',
+        headers: { 'Content-Type': 'application/json' },
+        credentials: 'include',
+        body: JSON.stringify(DB)
+      }).catch(function (e) { console.warn('[TC] sync', e); });
+    }, 400);
+  }
   function persist() {
+    if (apiMode) {
+      pushApiSync();
+      return;
+    }
     try { localStorage.setItem(KEY, JSON.stringify(DB)); }
     catch (e) {
-      // Si el almacenamiento se llena, liberamos versiones antiguas.
       while (DB.versions.length > 3) { DB.versions.pop(); try { localStorage.setItem(KEY, JSON.stringify(DB)); return; } catch (e2) { } }
       console.warn('[TC] Almacenamiento lleno', e);
       if (window.TC && TC.toast) TC.toast('El almacenamiento local está lleno. Reduce el tamaño de las fotos.', 'error');
@@ -464,5 +486,17 @@
 
   window.TC = window.TC || {};
   window.TC.db = api;
-  load();
+  window.TC.dbReady = new Promise(function (resolve) {
+    function done() { resolve(api); }
+    if (!apiMode) { load(); return done(); }
+    fetch('/api/store/bootstrap', { cache: 'no-store' })
+      .then(function (r) { return r.ok ? r.json() : null; })
+      .then(function (data) {
+        if (data && data.meta) DB = data;
+        else DB = seed();
+        emit('*');
+        done();
+      })
+      .catch(function () { DB = seed(); emit('*'); done(); });
+  });
 })();

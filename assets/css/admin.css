@@ -232,3 +232,7 @@ select option { background: #2a1d16; }
 .welcome-banner h2 { margin: 0; font-family: var(--serif); font-weight: 300; font-size: 2.6rem; line-height: 1; }
 .welcome-banner h2 em { color: var(--gold-2); }
 @media (max-width: 700px) { .welcome-banner { flex-wrap: wrap; } .welcome-banner h2 { font-size: 2rem; } .top h1 { font-size: 1.5rem; } }
+.phone-intl { display: flex; gap: .45rem; align-items: stretch; width: 100%; }
+.phone-intl__cc { flex: 0 0 auto; min-width: 6.2rem; padding: .65rem .5rem; border-radius: 10px; border: 1px solid var(--line); background: rgba(0,0,0,.25); color: var(--cream); font-family: var(--mono); font-size: .75rem; }
+.phone-intl__num { flex: 1; min-width: 0; padding: .65rem .85rem; border-radius: 10px; border: 1px solid var(--line); background: rgba(0,0,0,.25); color: var(--cream); outline: none; }
+.phone-intl__num:focus, .phone-intl__cc:focus { border-color: var(--gold); }

@@ -166,18 +166,28 @@
 
   /* ---------------- Acceso ---------------- */
   function login() {
+    window.__TC_ADMIN_SYNC = true;
     $$('[data-sun]').forEach(function (el) { el.innerHTML = art.sun; });
+    function enter() {
+      var lg = $('#login'); if (lg) lg.remove();
+      var app = $('#app'); if (app) app.hidden = false;
+      route();
+    }
+    if (window.__TC_SKIP_LEGACY_LOGIN) {
+      return (TC.dbReady || Promise.resolve()).then(enter);
+    }
     var ok = sessionStorage.getItem('tc_admin') === '1';
-    function enter() { $('#login').remove(); $('#app').hidden = false; route(); }
     if (ok) return enter();
     $('#loginForm').onsubmit = function (e) {
       e.preventDefault();
-      if ($('#pin').value === db.raw().settings.adminPin) { sessionStorage.setItem('tc_admin', '1'); $('.login-box').style.transition = '.6s'; $('.login-box').style.opacity = 0; $('.login-box').style.transform = 'scale(.95)'; setTimeout(enter, 450); }
-      else { var b = $('.login-box'); b.classList.remove('shake'); void b.offsetWidth; b.classList.add('shake'); A.toast('Clave incorrecta', 'error'); }
+      if ($('#pin').value === (db.raw().settings && db.raw().settings.adminPin)) {
+        sessionStorage.setItem('tc_admin', '1');
+        $('.login-box').style.transition = '.6s'; $('.login-box').style.opacity = 0; $('.login-box').style.transform = 'scale(.95)'; setTimeout(enter, 450);
+      } else { var b = $('.login-box'); b.classList.remove('shake'); void b.offsetWidth; b.classList.add('shake'); A.toast('Clave incorrecta', 'error'); }
     };
     $('#pin').focus();
   }
-  $('#logout').onclick = function () { sessionStorage.removeItem('tc_admin'); location.reload(); };
+  $('#logout').onclick = function () { window.location.href = '/api/auth/signout?callbackUrl=/admin/login'; };
   $('#burger').onclick = function () { document.body.classList.toggle('menu-open'); };
   $('#sheetOv').onclick = A.closeSheet;
   setInterval(function () { $('#clock').textContent = new Date().toLocaleTimeString('es-CO', { hour: '2-digit', minute: '2-digit' }); }, 1000);

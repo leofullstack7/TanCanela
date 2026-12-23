@@ -4,34 +4,38 @@ Sitio de venta y atención para **Tan Canela** (cosmética natural colombiana co
 
 > Estado actual y lo que sigue: [`docs/ESTADO_PROYECTO.md`](docs/ESTADO_PROYECTO.md) · Cambios por versión: [`docs/CHANGELOG.md`](docs/CHANGELOG.md) · Integraciones que necesitan credenciales: [`docs/PENDIENTES.md`](docs/PENDIENTES.md)
 
-## Cómo verlo
+## Cómo verlo (producción / desarrollo)
 
-No necesita instalación. Hay dos formas:
+Stack alineado con **Four Sensations**: **Next.js 14** + **Prisma** + **PostgreSQL**.
 
-1. **Doble clic** en `index.html` (Chrome o Edge). Funciona todo, incluido el panel.
-2. **Con servidor local** (recomendado para pruebas en celular de la misma red):
-   ```bash
-   npx serve .          # o: python -m http.server 8080
-   ```
-   y abrir `http://localhost:3000` (o el puerto que indique).
+```bash
+copy .env.example .env.local   # DATABASE_URL, DIRECT_URL, AUTH_SECRET, SEED_*
+npm install
+npx prisma generate
+npm run db:push
+npm run db:seed
+npm run dev
+```
 
 | Página | Ruta |
 |---|---|
-| Sitio público | `index.html` |
-| Checkout | `checkout.html` |
-| Panel admin | `admin/index.html` · clave demo **`canela2026`** (se cambia en Contenido → Ajustes) |
+| Tienda | http://localhost:3000 |
+| Checkout | http://localhost:3000/checkout |
+| Panel | http://localhost:3000/admin/login (usuario del seed en `.env.local`) |
 
-Los datos (productos, clientes, pedidos, cupones…) se guardan en el navegador (`localStorage`). Cada navegador tiene su propia copia: es una **fase de prototipo funcional**. La fase de servidor (Render + PostgreSQL) está descrita en `docs/PENDIENTES.md`.
+**Modo archivo (solo prototipo):** aún puedes abrir `index.html` con `?local=1` o sin Next; los datos viven en `localStorage`.
+
+En modo Next, el frontend visual legacy se sirve desde `public/` y los datos desde Postgres vía `/api/store/bootstrap`.
 
 ## Estructura
 
 ```
-index.html            Sitio público (hero pared de la tienda, historia, tienda, ritual, Canela, Sensorial Bar, reseñas, Instagram)
-checkout.html         Checkout en 3 pasos
-admin/index.html      Panel (Dashboard, Pedidos, Productos, CRM, Cupones, Descuentos, Contenido, Versiones)
-assets/css/site.css   Estilos del sitio
-assets/css/admin.css  Estilos del panel
-assets/js/store.js    Capa de datos única (TC.db). Aquí se conecta la API real después.
+app/                  Next.js App Router (tienda, admin, API)
+prisma/               Esquema y seed PostgreSQL
+public/assets/        CSS, JS e imágenes del sitio (misma UI premium)
+lib/tancanela/        Import/export snapshot legacy ↔ Prisma
+index.html            Referencia del prototipo v0.1 (no es la entrada en Next)
+assets/js/store.js    Capa TC.db (modo local o API)
 assets/js/art.js      Ilustraciones SVG de los envases (repisa y respaldo sin foto)
 assets/js/common.js   Carrito, deseos, menú, cursor, modal de producto, pop-up de bienvenida
 assets/js/home.js     Lógica de la página de inicio (hero, sticky, parallax, ritual)

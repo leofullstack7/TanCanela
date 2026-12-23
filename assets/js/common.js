@@ -164,7 +164,7 @@
     var missing = Math.max(0, s.freeShippingFrom - c.subtotal), pct = Math.min(100, c.subtotal / s.freeShippingFrom * 100);
     foot.innerHTML = '<div style="font-size:.82rem">' + (missing ? 'Te faltan <b>' + money(missing) + '</b> para envío gratis ☀' : '¡Tienes <b>envío gratis</b>! ☀') + '</div><div class="ship-bar"><i style="width:' + pct + '%"></i></div>' +
       '<div class="totals">' + (c.saved ? '<div><span>Ahorras</span><span style="color:#a0634a">−' + money(c.saved) + '</span></div>' : '') + '<div><span>Envío</span><span>' + (c.shipping ? money(c.shipping) : 'Gratis') + '</span></div><div class="big"><span>Total</span><span>' + money(c.subtotal + c.shipping) + '</span></div></div>' +
-      '<a href="checkout.html" class="btn btn-dark" style="width:100%">Finalizar compra <span class="arrow">→</span></a>' +
+      '<a href="/checkout" class="btn btn-dark" style="width:100%">Finalizar compra <span class="arrow">→</span></a>' +
       '<p style="text-align:center;font-size:.75rem;color:#85725f;margin:.7rem 0 0">¿Tienes un cupón? Lo aplicas en el siguiente paso.</p>';
   };
   document.addEventListener('click', function (e) {

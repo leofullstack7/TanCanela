@@ -7,13 +7,23 @@
 (function () {
   'use strict';
   var db = TC.db, art = TC.art, $ = TC.$, $$ = TC.$$, esc = TC.esc, money = db.money;
-  TC.initCommon();
   var data = { coupon: null }, step = 1;
+
+  function start() {
+  TC.initCommon();
+  if (TC.phoneIntl) TC.phoneIntl.init($('#s1'));
 
   // Prellenar con lo que sabemos del visitante
   var em = localStorage.getItem('tc_visitor_email'), nm = localStorage.getItem('tc_visitor_name');
   if (em) $('#s1').email.value = em; if (nm) $('#s1').name.value = nm;
-  if (em) { var c = db.customerByEmail(em); if (c) { if (c.phone) $('#s1').phone.value = c.phone; if (c.city) $('#s2').city.value = c.city; } }
+  if (em) {
+    var c = db.customerByEmail(em);
+    if (c) {
+      var pw = $('#s1').querySelector('.phone-intl');
+      if (c.phone && pw && TC.phoneIntl) TC.phoneIntl.setValue(pw, c.phone);
+      if (c.city) $('#s2').city.value = c.city;
+    }
+  }
 
   function totals() {
     var c = TC.cart.compute(), pickup = data.delivery === 'recoger', discount = 0, freeShip = false, msg = '';
@@ -69,7 +79,9 @@
   $('#s1').onsubmit = function (e) {
     e.preventDefault(); var f = e.target;
     if (!TC.cart.compute().lines.length) { TC.toast('Tu carrito está vacío', 'error'); return; }
-    data.customer = { name: f.name.value.trim(), email: f.email.value.trim(), phone: f.phone.value.trim(), doc: f.doc.value.trim(), consent: f.consent.checked };
+    var pw = f.querySelector('.phone-intl');
+    var phoneVal = pw && TC.phoneIntl ? TC.phoneIntl.toDisplay(pw) : f.phone.value.trim();
+    data.customer = { name: f.name.value.trim(), email: f.email.value.trim(), phone: phoneVal, doc: f.doc.value.trim(), consent: f.consent.checked };
     localStorage.setItem('tc_visitor_email', data.customer.email); localStorage.setItem('tc_visitor_name', data.customer.name);
     db.upsertCustomer({ name: data.customer.name, email: data.customer.email, phone: data.customer.phone, source: 'Checkout', consent: data.customer.consent }, 'checkout_inicio', { total: TC.cart.compute().subtotal });
     go(2);
@@ -105,7 +117,7 @@
     var s = db.raw().settings;
     $('#s4').innerHTML = '<div class="co-done">' + art.sun + '<div class="mono" style="color:var(--canela);margin-top:1rem">Pedido #' + o.number + '</div><h3 style="font-size:2.6rem;margin:.4rem 0">¡Gracias, ' + esc(o.customer.name.split(' ')[0]) + '!</h3>' +
       '<p style="color:#6e5d4f;max-width:44ch;margin:0 auto 1.4rem">' + (pay === 'Transferencia' ? 'Te enviaremos los datos bancarios a ' + esc(o.customer.email) + '. Tu pedido se despacha al confirmar el pago.' : pay === 'Pago en tienda' ? 'Te esperamos en el Sensorial Bar para entregarte tu pedido.' : 'Recibimos tu pago. Te avisaremos por correo cuando tu pedido salga hacia ti.') + '</p>' +
-      '<div style="display:flex;gap:.6rem;justify-content:center;flex-wrap:wrap"><a class="btn btn-dark" href="index.html">Volver al inicio</a><a class="btn btn-line" target="_blank" rel="noopener" href="' + TC.waLink('Hola, acabo de hacer el pedido #' + o.number + ' en la web ☀') + '">Confirmar por WhatsApp</a></div></div>';
+      '<div style="display:flex;gap:.6rem;justify-content:center;flex-wrap:wrap"><a class="btn btn-dark" href="/">Volver al inicio</a><a class="btn btn-line" target="_blank" rel="noopener" href="' + TC.waLink('Hola, acabo de hacer el pedido #' + o.number + ' en la web ☀') + '">Confirmar por WhatsApp</a></div></div>';
     go(4); $('#summary').style.display = 'none';
     confetti();
   }
@@ -119,4 +131,6 @@
     }
   }
   renderSummary();
+  }
+  (TC.dbReady || Promise.resolve()).then(start);
 })();

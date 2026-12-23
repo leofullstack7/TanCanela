@@ -1,7 +1,7 @@
 # Estado del proyecto · Tan Canela Web
 
 **Plan vendido:** Premium (3.000.000 COP) · **Desarrolla:** Zoryn Digital
-**Versión de código:** 0.1.0 (prototipo funcional completo) · **Última actualización:** 7 dic 2026
+**Versión de código:** 0.2.0 (Next.js + PostgreSQL, patrón Four Sensations) · **Última actualización:** 7 dic 2026
 
 > Regla de trabajo: cada entrega nueva actualiza este archivo (estado por módulo) y agrega una entrada en `CHANGELOG.md`. Lo que dependa de credenciales o del cliente va en `PENDIENTES.md`.
 
@@ -10,7 +10,7 @@
 | Fase | Qué es | Estado |
 |---|---|---|
 | **1 · Prototipo funcional** | Todo el sitio y el panel funcionando en el navegador, datos en `localStorage`. Sirve para validar diseño, flujos y contenido con el cliente. | ✅ Listo |
-| **2 · Backend** | API Node.js + PostgreSQL en Render, imágenes en Bunny.net (lo prometido en la propuesta). `assets/js/store.js` es la única pieza que cambia: sus funciones `TC.db.*` pasan a llamar la API. | ⏳ Por iniciar |
+| **2 · Backend** | **Next.js App Router** + **Prisma/PostgreSQL** (Neon/Render), mismo patrón que Four Sensations. UI legacy en iframe; datos vía `/api/store/bootstrap` y sync admin `/api/admin/db-sync`. | 🟡 Base desplegable (falta pasarela, Bunny, correo, IA) |
 | **3 · Integraciones** | Pasarela de pagos, correo masivo, IA de Canela, Instagram, Google Reviews, dominio. | ⏳ Necesita credenciales (ver PENDIENTES) |
 | **4 · Lanzamiento** | Borrar datos demo, cargar productos/fotos reales, capacitación, SEO final. | ⏳ |
 
@@ -45,7 +45,7 @@
 
 | Módulo | Estado | Incluye |
 |---|---|---|
-| Acceso | 🟡 | Clave local. Con backend pasa a usuarios con contraseña cifrada. |
+| Acceso | 🟡 | Auth.js + bcrypt (`/admin/login`). Panel legacy embebido en `/admin/embed`. |
 | **Dashboard** | ✅ | Fondo: foto real de la tienda mejorada (contraste, color, luces animadas, Ken Burns) + contenedores negros 0.6. KPIs con tendencia, gráfica interactiva 30 días (ventas/pedidos/visitas), más vendidos, pedidos recientes, alertas de stock, origen de clientes, actividad. |
 | Pedidos | ✅ | Filtros por estado, búsqueda, detalle, cambio de estado (cancelar devuelve stock), WhatsApp/correo, CSV. |
 | **Productos** | ✅ | CRUD, duplicar, varias fotos (subir/arrastrar, optimización automática, ordenar, principal), ilustración de envase configurable, **variaciones propias** (biblioteca reutilizable + crear nuevas), combinaciones con precio/SKU/stock, stock simple, inventario por SKU con entradas/salidas y motivo, historial de movimientos, alertas de stock mínimo. |

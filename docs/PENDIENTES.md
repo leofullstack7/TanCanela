@@ -15,10 +15,12 @@ Todo lo que necesita credenciales, cuentas o información de Tan Canela. Mientra
 
 ## 2. Backend (fase 2) — Render + PostgreSQL + Bunny.net
 
-- [ ] Crear servicio web en **Render** (Node.js/Express) y base **PostgreSQL**.
-- [ ] Tablas: products, variants, attributes_library, stock_moves, customers, customer_events, orders, order_items, coupons, discounts, campaigns, content, settings, versions, admin_users.
-- [ ] Reemplazar el adaptador de `assets/js/store.js` (`TC.db.*`) por llamadas `fetch` a la API. Las páginas no cambian.
-- [ ] Autenticación real del panel (usuarios, contraseña con hash, sesiones). Hoy: clave local `canela2026`.
+- [x] Servicio **Next.js** en Render (build: `prisma generate && next build`, start: `next start`) + PostgreSQL (Neon recomendado).
+- [x] Esquema Prisma (productos, variantes, CRM, pedidos, cupones, descuentos, settings, versiones).
+- [x] Bootstrap API + sync admin (`/api/store/bootstrap`, `/api/admin/db-sync`); `store.js` en modo API.
+- [x] Auth admin Auth.js + seed (`SEED_ADMIN_EMAIL` / `SEED_ADMIN_PASSWORD`).
+- [ ] Sustituir `db-sync` monolítico por **APIs granulares** (`/api/admin/products`, …) como en Four Sensations.
+- [ ] Reescritura progresiva del panel y tienda a componentes React (sin iframe).
 - [ ] **Bunny.net** (Storage + CDN) para fotos. Necesita: Storage Zone, API key, hostname del Pull Zone.
 - [ ] Script de migración: importar el respaldo JSON del panel (Versiones → Descargar respaldo) a PostgreSQL.
 - [ ] Copias de seguridad automáticas de la base de datos.

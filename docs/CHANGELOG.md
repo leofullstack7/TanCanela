@@ -3,6 +3,20 @@
 Formato: [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/) · Versionado semántico del **código**.
 (El panel lleva además su propia versión de **contenido** —v1.0.x— que sube con cada cambio hecho desde Versiones.)
 
+## [0.2.0] · 2026-12-07 · Migración a stack Four Sensations
+
+### Agregado
+- Proyecto **Next.js 14** (`app/`, Route Handlers) + **Prisma 6** + PostgreSQL (`prisma/schema.prisma`, `prisma/seed.ts`).
+- **Auth.js** para admin: `/admin/login`, middleware, JWT en cookie.
+- APIs: `/api/health`, `/api/store/bootstrap`, `/api/store/catalog`, `/api/admin/db-sync` (puente con panel legacy).
+- Script `npm run purge:demo` (`scripts/purge-demo-data.ts`).
+- Estáticos en `public/assets/`; tienda/checkout en iframe (`legacy-home.html`, `legacy-checkout.html`).
+- Adaptador en `store.js`: `TC.dbReady`, bootstrap API, persistencia admin hacia Postgres.
+
+### Notas
+- El HTML/CSS/JS visual se conserva; la reescritura React del storefront/admin queda para fases siguientes (como en FS).
+- Configura `DATABASE_URL`, `DIRECT_URL` y `AUTH_SECRET` (ver `.env.example`).
+
 ## [0.1.0] · 2026-12-07 · Prototipo funcional completo
 
 ### Agregado

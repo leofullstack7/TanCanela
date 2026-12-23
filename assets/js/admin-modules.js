@@ -307,6 +307,9 @@
     drawTags();
     $('#tags', s).onclick = function (e) { var x = e.target.closest('[data-t]'); if (x) { tags.splice(+x.dataset.t, 1); drawTags(); } };
     $('#tagIn', s).onkeydown = function (e) { if (e.key === 'Enter' && this.value.trim()) { tags.push(this.value.trim()); this.value = ''; drawTags(); } };
+    if (TC.phoneIntl) TC.phoneIntl.init(s);
+    var phoneWrap = s.querySelector('.phone-intl');
+    if (phoneWrap && c.phone) TC.phoneIntl.setValue(phoneWrap, c.phone);
     if ($('#c1mail', s)) $('#c1mail', s).onclick = function () { composer([c], c.name, 'uno'); };
     if ($('#cdel', s)) $('#cdel', s).onclick = function () { if (!A.confirm('¿Eliminar a ' + c.name + ' del CRM?')) return; var before = A.clone(D().customers); D().customers = D().customers.filter(function (x) { return x.id !== c.id; }); A.commitModule('customers', before, 'Eliminó al cliente ' + c.name, 'eliminar'); A.closeSheet(); A.rerender(); };
     $('#csave', s).onclick = function () {
@@ -314,7 +317,9 @@
       var email = f('email').value.trim();
       if (!email || !/@/.test(email)) return A.toast('Correo inválido', 'error');
       if (isNew && db.customerByEmail(email)) return A.toast('Ese correo ya existe en el CRM', 'error');
-      c.name = f('name').value.trim() || email.split('@')[0]; c.email = email; c.phone = f('phone').value.trim(); c.city = f('city').value.trim(); c.notes = f('notes').value; c.consent = f('consent').checked; c.tags = tags;
+      var pw = s.querySelector('.phone-intl');
+      var phoneVal = pw && TC.phoneIntl ? TC.phoneIntl.toDisplay(pw) : f('phone').value.trim();
+      c.name = f('name').value.trim() || email.split('@')[0]; c.email = email; c.phone = phoneVal; c.city = f('city').value.trim(); c.notes = f('notes').value; c.consent = f('consent').checked; c.tags = tags;
       if (isNew) { c.events.push({ type: 'registro', date: new Date().toISOString(), data: { source: 'Manual' } }); D().customers.unshift(c); }
       db.save(); A.toast('Cliente guardado'); A.closeSheet(); A.rerender();
     };
