@@ -1,15 +1,11 @@
-import { buildLegacyDb } from "@/lib/tancanela/build-legacy-db";
-import { buildDefaultSnapshot } from "@/lib/tancanela/seed-default";
+import { buildPublicSnapshot } from "@/lib/tancanela/public-snapshot";
 import { noStoreJson } from "@/lib/server/no-store-json";
 
 export const dynamic = "force-dynamic";
 
 export async function GET() {
   try {
-    if (!process.env.DATABASE_URL) {
-      return noStoreJson(buildDefaultSnapshot());
-    }
-    const db = await buildLegacyDb();
+    const db = await buildPublicSnapshot();
     return noStoreJson(db);
   } catch (e) {
     console.error("[GET /api/store/bootstrap]", e);

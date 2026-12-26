@@ -17,12 +17,15 @@
   var em = localStorage.getItem('tc_visitor_email'), nm = localStorage.getItem('tc_visitor_name');
   if (em) $('#s1').email.value = em; if (nm) $('#s1').name.value = nm;
   if (em) {
-    var c = db.customerByEmail(em);
-    if (c) {
+    var fill = function (c) {
+      if (!c) return;
       var pw = $('#s1').querySelector('.phone-intl');
       if (c.phone && pw && TC.phoneIntl) TC.phoneIntl.setValue(pw, c.phone);
       if (c.city) $('#s2').city.value = c.city;
-    }
+    };
+    var c = db.customerByEmail(em);
+    if (c) fill(c);
+    else if (db.lookupCustomer) db.lookupCustomer(em).then(fill);
   }
 
   function totals() {
@@ -102,14 +105,18 @@
     var btn = $('#payBtn'); btn.disabled = true; btn.innerHTML = 'Procesando…';
     // TODO(pasarela): aquí se redirige a Wompi / Mercado Pago. Ver docs/PENDIENTES.md
     setTimeout(function () {
-      var o = db.createOrder({
+      Promise.resolve(db.createOrder({
         customer: { name: data.customer.name, email: data.customer.email, phone: data.customer.phone, city: data.shipping.city, address: data.shipping.address, doc: data.customer.doc, notes: data.shipping.notes || '' },
         items: t.c.lines.map(function (l) { return { productId: l.p.id, variantId: l.v ? l.v.id : null, name: l.p.name, variantLabel: l.v ? Object.values(l.v.options).join(' · ') : '', price: l.unit, qty: l.qty }; }),
         subtotal: t.c.subtotal, discount: t.discount, couponCode: data.coupon || '', shipping: t.shipping, total: t.total,
         delivery: data.delivery, status: pay === 'Pasarela en línea' ? 'Pagado' : 'Pendiente de pago', payment: pay === 'Pasarela en línea' ? 'Pasarela (demo)' : pay
+      })).then(function (o) {
+        TC.cart.clear(); localStorage.removeItem('tc_coupon');
+        done(o, pay);
+      }).catch(function (err) {
+        btn.disabled = false; btn.innerHTML = 'Confirmar y pagar <span class="arrow">→</span>';
+        TC.toast((err && err.message) || 'No se pudo crear el pedido', 'error');
       });
-      TC.cart.clear(); localStorage.removeItem('tc_coupon');
-      done(o, pay);
     }, 1400);
   };
 

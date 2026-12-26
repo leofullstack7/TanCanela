@@ -14,7 +14,7 @@ export async function GET(req: NextRequest) {
   html = html.replace(/\.\.\/assets\//g, "/assets/");
   html = html.replace(
     '<script src="/assets/js/store.js"></script>',
-    '<script>window.__TC_DATA_MODE="api";window.__TC_SKIP_LEGACY_LOGIN=true;</script>\n  <script src="/assets/js/store.js"></script>',
+    '<script>window.__TC_DATA_MODE="api";window.__TC_SKIP_LEGACY_LOGIN=true;window.__TC_ADMIN_SYNC=true;</script>\n  <script src="/assets/js/store.js"></script>',
   );
   html = html.replace(
     '<script src="/assets/js/admin.js"></script>',

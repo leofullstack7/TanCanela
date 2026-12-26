@@ -1,17 +1,19 @@
 {
   "name": "tancanela-web",
-  "version": "0.2.0",
+  "version": "0.4.2",
   "private": true,
   "scripts": {
     "dev": "next dev",
     "build": "prisma generate && next build",
     "start": "next start",
+    "start:render": "prisma db push && prisma db seed && next start",
     "lint": "next lint",
     "db:generate": "dotenv -e .env -e .env.local -- prisma generate",
     "db:push": "dotenv -e .env -e .env.local -- prisma db push",
     "db:studio": "dotenv -e .env -e .env.local -- prisma studio",
     "db:seed": "dotenv -e .env -e .env.local -- prisma db seed",
-    "purge:demo": "dotenv -e .env -e .env.local -- tsx scripts/purge-demo-data.ts"
+    "purge:demo": "dotenv -e .env -e .env.local -- tsx scripts/purge-demo-data.ts",
+    "import:backup": "dotenv -e .env -e .env.local -- tsx scripts/import-backup.ts"
   },
   "prisma": {
     "seed": "tsx prisma/seed.ts"
@@ -26,7 +28,10 @@
     "react": "^18.3.1",
     "react-dom": "^18.3.1",
     "sharp": "^0.35.3",
-    "zod": "^3.24.1"
+    "zod": "^3.24.1",
+    "prisma": "^6.3.1",
+    "tsx": "^4.19.2",
+    "typescript": "^5.7.2"
   },
   "devDependencies": {
     "@types/bcryptjs": "^2.4.6",
@@ -35,9 +40,6 @@
     "@types/react-dom": "^18.3.1",
     "dotenv-cli": "^8.0.0",
     "eslint": "^8.57.1",
-    "eslint-config-next": "14.2.15",
-    "prisma": "^6.3.1",
-    "tsx": "^4.19.2",
-    "typescript": "^5.7.2"
+    "eslint-config-next": "14.2.15"
   }
 }

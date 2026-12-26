@@ -3,6 +3,50 @@
 Formato: [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/) · Versionado semántico del **código**.
 (El panel lleva además su propia versión de **contenido** —v1.0.x— que sube con cada cambio hecho desde Versiones.)
 
+## [0.4.2] · 2026-12-26 · Conexión a Render
+
+### Agregado
+- Blueprint `render.yaml`: servicio web Next.js y PostgreSQL en Virginia.
+- Arranque de producción `npm run start:render` (`prisma db push`, seed y `next start`).
+- Sitemap y robots usan `RENDER_EXTERNAL_URL` cuando no hay `NEXT_PUBLIC_SITE_URL`.
+
+## [0.4.1] · 2026-12-26 · Secciones modernas bajo el hero de la terraza
+
+### Cambiado
+- Las secciones debajo del banner usan la tipografía de la terraza: Georgia en titulares y system-ui en texto.
+- Marquesina doble, tarjetas de necesidad con inclinación y ficha al hover, kit con relato sticky y apertura al mantener pulsado, estantería arrastrable y promos con paneles vivos.
+
+### Notas
+- El hero de video de la terraza no se modificó.
+
+## [0.4.0] · 2026-12-26 · Home principal con hero de video
+
+### Agregado
+- `/` muestra la terraza (`public/index2.html`): hero de video intacto y, debajo, composición de tienda inspirada en Four Sensations (marquesina, necesidades, Canela, kit Glow & Coffee, promos, catálogo, Sensorial Bar, reseñas, Instagram, newsletter).
+- `/pared` conserva la home de la pared de productos como segunda opción.
+- Estilos y lógica de las secciones nuevas en `home-terrace.css` y `home-terrace.js`.
+
+### Notas
+- El banner de la terraza (día/noche, hotspots y recorridos en video) no se modificó.
+- La home de la pared sigue disponible en `/pared` y `legacy-home.html`.
+
+## [0.3.0] · 2026-12-23 · Backend operativo de tienda y panel
+
+### Agregado
+- Persistencia real de la tienda: pedidos, CRM, visitas y eventos se escriben en PostgreSQL (`/api/store/orders`, `/api/store/customers`, `/api/store/visits`, `/api/store/events`).
+- El checkout recalcula precios, cupones, envío y stock en el servidor.
+- Bootstrap público sin datos de clientes ni pedidos; el panel carga `/api/admin/bootstrap`.
+- APIs admin granulares: productos, pedidos, clientes, cupones, descuentos, stock, ajustes, importación y reset.
+- Subida de fotos a Bunny.net si hay credenciales; si no, se guardan en PostgreSQL (`/api/media/[id]`).
+- `/api/canela` (motor local; OpenAI si existe `OPENAI_API_KEY`) y `/api/admin/email` (Resend o Brevo si hay llave).
+- Script `npm run import:backup` para migrar el JSON del panel.
+- `sitemap.xml` y `robots.txt`.
+
+### Notas
+- El pago en línea sigue en modo demostración hasta conectar Wompi o Mercado Pago.
+- Instagram y Google Reviews siguen con carga manual hasta tener tokens.
+- La UI pública y el panel siguen en iframe; la reescritura React queda para la siguiente fase.
+
 ## [0.2.0] · 2026-12-07 · Migración a stack Four Sensations
 
 ### Agregado

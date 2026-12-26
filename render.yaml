@@ -1,0 +1,45 @@
+services:
+  - type: web
+    name: tancanela
+    runtime: node
+    plan: free
+    region: virginia
+    buildCommand: npm install --include=dev && npm run build
+    startCommand: npm run start:render
+    healthCheckPath: /api/health
+    envVars:
+      - key: NODE_VERSION
+        value: "20"
+      - key: AUTH_TRUST_HOST
+        value: "true"
+      - key: NEXT_PUBLIC_TC_DATA_MODE
+        value: api
+      - key: AUTH_SECRET
+        generateValue: true
+      - key: SEED_ADMIN_EMAIL
+        value: admin@tancanela.local
+      - key: SEED_ADMIN_PASSWORD
+        sync: false
+      - key: NEXT_PUBLIC_WHATSAPP_NUMBER
+        value: "573000000000"
+      - key: NEXT_PUBLIC_SITE_URL
+        fromService:
+          type: web
+          name: tancanela
+          envVarKey: RENDER_EXTERNAL_URL
+      - key: DATABASE_URL
+        fromDatabase:
+          name: tancanela-db
+          property: connectionString
+      - key: DIRECT_URL
+        fromDatabase:
+          name: tancanela-db
+          property: connectionString
+
+databases:
+  - name: tancanela-db
+    databaseName: tancanela_db
+    user: tancanela_db_user
+    plan: free
+    region: virginia
+    postgresMajorVersion: "16"

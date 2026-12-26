@@ -343,6 +343,8 @@ export function buildDefaultSnapshot(): LegacyDb {
       shippingFlat: 12000,
       freeShippingFrom: 200000,
       currency: "COP",
+      aiEndpoint: "/api/canela",
+      emailEndpoint: "/api/admin/email",
     },
     content: {
       hero: {

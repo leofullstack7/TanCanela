@@ -61,6 +61,14 @@
         img.onerror = rej; img.src = fr.result;
       };
       fr.onerror = rej; fr.readAsDataURL(file);
+    }).then(function (dataUrl) {
+      if (!window.__TC_ADMIN_SYNC) return dataUrl;
+      return fetch('/api/admin/images', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        credentials: 'include',
+        body: JSON.stringify({ dataUrl: dataUrl })
+      }).then(function (r) { return r.json(); }).then(function (j) { return (j && j.url) || dataUrl; }).catch(function () { return dataUrl; });
     });
   };
   A.statusTag = function (s) {

@@ -1,7 +1,7 @@
 # Estado del proyecto · Tan Canela Web
 
 **Plan vendido:** Premium (3.000.000 COP) · **Desarrolla:** Zoryn Digital
-**Versión de código:** 0.2.0 (Next.js + PostgreSQL, patrón Four Sensations) · **Última actualización:** 7 dic 2026
+**Versión de código:** 0.4.2 (Next.js + PostgreSQL, patrón Four Sensations) · **Última actualización:** 26 dic 2026
 
 > Regla de trabajo: cada entrega nueva actualiza este archivo (estado por módulo) y agrega una entrada en `CHANGELOG.md`. Lo que dependa de credenciales o del cliente va en `PENDIENTES.md`.
 
@@ -10,8 +10,8 @@
 | Fase | Qué es | Estado |
 |---|---|---|
 | **1 · Prototipo funcional** | Todo el sitio y el panel funcionando en el navegador, datos en `localStorage`. Sirve para validar diseño, flujos y contenido con el cliente. | ✅ Listo |
-| **2 · Backend** | **Next.js App Router** + **Prisma/PostgreSQL** (Neon/Render), mismo patrón que Four Sensations. UI legacy en iframe; datos vía `/api/store/bootstrap` y sync admin `/api/admin/db-sync`. | 🟡 Base desplegable (falta pasarela, Bunny, correo, IA) |
-| **3 · Integraciones** | Pasarela de pagos, correo masivo, IA de Canela, Instagram, Google Reviews, dominio. | ⏳ Necesita credenciales (ver PENDIENTES) |
+| **2 · Backend** | Next.js + Prisma/PostgreSQL. Tienda y panel persisten en servidor. APIs públicas de pedido/CRM y APIs admin granulares. Fotos en Postgres o Bunny. | 🟢 Operativo (pago en línea sigue en demo) |
+| **3 · Integraciones** | Canela (`/api/canela`) y correo (`/api/admin/email`) ya tienen endpoint. Pasarela, Instagram y Google Reviews esperan credenciales. | 🟡 Endpoints listos; faltan llaves y pasarela |
 | **4 · Lanzamiento** | Borrar datos demo, cargar productos/fotos reales, capacitación, SEO final. | ⏳ |
 
 ## Sitio público
@@ -21,8 +21,9 @@
 | Preloader con sol de marca | ✅ | Solo la primera vez por sesión |
 | Menú sticky (se encoge, se oculta al bajar, sección activa) | ✅ | |
 | Barra de progreso de scroll y cursor personalizado | ✅ | Cursor solo en escritorio |
-| **Hero: pared de la tienda** con nicho en arco, estuco, 5 luces de techo, LED, 2 repisas con los 9 productos, cama de granos de café, letrero dorado “Sensorial Bar” | ✅ | Hover/foco ilumina el producto (haz de luz + polvo flotando) y cambia la tarjeta informativa (negro 0.6). Rotación automática si no hay interacción. Parallax con el mouse. En celular: repisas deslizables y tarjeta debajo. |
-| Marquesina animada | ✅ | Editable en panel |
+| **Home principal: La terraza** (`/` → `public/index2.html`) con hero de video que se desenvuelve con el scroll | ✅ | El banner no se modifica. Debajo: tipografía Georgia/system-ui, marquesina doble, necesidades interactivas, kit sticky, estantería arrastrable, Canela, Sensorial Bar, reseñas, Instagram y newsletter. |
+| **Home secundaria: pared de la tienda** (`/pared` → `public/legacy-home.html`) con nicho en arco, estuco, 5 luces de techo, LED, 2 repisas con los 9 productos, cama de granos de café, letrero dorado “Sensorial Bar” | ✅ | Queda como segunda opción. Hover/foco ilumina el producto y cambia la tarjeta informativa. |
+| Marquesina animada | ✅ | Editable en panel; también en la home de la terraza |
 | Historia del café (columna sticky + pasos que se encienden + cifras animadas) | ✅ | Editable |
 | Tienda con filtros por necesidad, tarjetas 3D con brillo, badges de descuento/stock | ✅ | |
 | Vista rápida de producto con variaciones, galería, stock por variación, pestañas | ✅ | |
@@ -39,7 +40,7 @@
 | Checkout 3 pasos (datos, envío/recoger, pago), cupones, validación de stock, confeti | ✅ | Pago en línea en **modo demostración** |
 | Transiciones entre secciones con desvanecidos (sin cortes duros) | ✅ | |
 | Accesibilidad básica (foco, `prefers-reduced-motion`, aria) | ✅ | |
-| SEO base (meta, Open Graph, schema Store) | 🟡 | Falta sitemap, dominio y textos finales |
+| SEO base (meta, Open Graph, schema Store) | 🟡 | Sitemap y robots listos; falta dominio y textos finales |
 
 ## Panel de administración (`admin/`)
 

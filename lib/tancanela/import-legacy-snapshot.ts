@@ -1,3 +1,4 @@
+import { Prisma } from "@prisma/client";
 import { prisma } from "@/lib/prisma";
 import type { LegacyDb } from "@/lib/tancanela/legacy-types";
 
@@ -39,7 +40,7 @@ export async function importLegacySnapshot(db: LegacyDb): Promise<void> {
           description: p.description,
           howTo: p.howTo ?? null,
           ingredients: (p.ingredients ?? []) as object,
-          svg: (p.svg ?? null) as object | null,
+          svg: (p.svg ?? undefined) as object | undefined,
           active: p.active !== false,
           featured: !!p.featured,
           onShelf: p.onShelf !== false,
@@ -209,10 +210,11 @@ export async function importLegacySnapshot(db: LegacyDb): Promise<void> {
       analyticsEvents: db.analytics?.events ?? [],
     };
 
+    const siteData = sitePayload as unknown as Prisma.InputJsonValue;
     await tx.siteSettings.upsert({
       where: { id: 1 },
-      create: { id: 1, data: sitePayload },
-      update: { data: sitePayload },
+      create: { id: 1, data: siteData },
+      update: { data: siteData },
     });
   });
 }

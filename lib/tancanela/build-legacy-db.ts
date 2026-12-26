@@ -68,7 +68,12 @@ export async function buildLegacyDb(): Promise<LegacyDb> {
 
   return {
     meta,
-    settings: { ...settings, adminPin: undefined },
+    settings: {
+      ...settings,
+      adminPin: undefined,
+      aiEndpoint: (settings.aiEndpoint as string) || "/api/canela",
+      emailEndpoint: (settings.emailEndpoint as string) || "/api/admin/email",
+    },
     content,
     products: products.map((p) => ({
       id: p.id,

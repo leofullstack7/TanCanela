@@ -8,10 +8,13 @@
   <link rel="preload" as="image" href="./assets/hero-manizales/terraza-nocturna.webp">
   <link rel="stylesheet" href="./assets/css/site.css">
   <link rel="stylesheet" href="./assets/css/home-manizales.css">
+  <link rel="stylesheet" href="./assets/css/home-terrace.css">
   <script defer src="./assets/js/store.js"></script>
   <script defer src="./assets/js/art.js"></script>
   <script defer src="./assets/js/common.js"></script>
   <script defer src="./assets/js/home-manizales.js"></script>
+  <script defer src="./assets/js/canela.js"></script>
+  <script defer src="./assets/js/home-terrace.js"></script>
 </head>
 <body class="terrace">
   <header class="terrace-nav">
@@ -108,8 +111,205 @@
       </div>
       <div class="terrace-ritual-image" data-ritual-image="day"></div>
     </section>
+
+    <div class="terrace-marquee" aria-hidden="true">
+      <div class="terrace-marquee-row" id="marquee"></div>
+      <div class="terrace-marquee-row is-reverse" id="marqueeAlt"></div>
+    </div>
+
+    <section class="need-strip" id="necesidades">
+      <div class="wrap">
+        <p class="terrace-kicker">Por necesidad</p>
+        <h2 class="terrace-display">Elige lo que tu piel pide</h2>
+        <p class="need-lead">Pasa el cursor: la tarjeta se abre como una ficha de la terraza. Tócala y la tienda se filtra sola.</p>
+        <div class="need-track" id="needTrack"></div>
+      </div>
+    </section>
+
+    <section class="section canela dark" id="canela">
+      <div class="wrap canela-grid">
+        <div class="canela-intro">
+          <p class="terrace-kicker">Asesoría 24/7</p>
+          <h2 class="canela-title" id="canelaTitle">Canela</h2>
+          <div class="canela-orb"><canvas id="orb"></canvas></div>
+          <p>Soy tu asesora de piel. Cuéntame qué te gustaría cuidar y te recomiendo la rutina ideal. También resuelvo dudas de envíos, pagos y de nuestra tienda.</p>
+          <p class="terrace-kicker" style="opacity:.5;margin-top:1.5rem">Orientación cosmética · no reemplaza la valoración dermatológica</p>
+        </div>
+        <div class="chat" id="chat">
+          <div class="chat-head">
+            <div class="chat-avatar"></div>
+            <div><b>Canela</b><small>En línea · responde al instante</small></div>
+            <button class="close" id="chatReset" title="Nueva conversación" style="margin-left:auto;color:var(--cream)">↺</button>
+          </div>
+          <div class="chat-body" id="chatBody"></div>
+          <div class="chips" id="chatChips"></div>
+          <form class="chat-form" id="chatForm" autocomplete="off">
+            <input id="chatInput" placeholder="Escribe aquí… ej: tengo manchas" aria-label="Mensaje para Canela">
+            <button type="submit" aria-label="Enviar"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 12h15M13 6l6 6-6 6"/></svg></button>
+          </form>
+          <canvas class="chat-fx" id="chatFx"></canvas>
+        </div>
+      </div>
+    </section>
+
+    <section class="kit-story" id="kit">
+      <div class="kit-pin">
+        <figure class="kit-visual" id="kitHold">
+          <img src="./assets/img/kit-glow-coffee.jpg" alt="Caja del kit Glow &amp; Coffee">
+          <span class="kit-hold-hint">Mantén pulsado para abrir la caja</span>
+          <div class="kit-beans" aria-hidden="true"></div>
+        </figure>
+        <div class="kit-copy" id="kitPromo">
+          <p class="terrace-kicker">El ritual completo</p>
+          <h2 class="terrace-display" data-kit-name>Glow &amp; Coffee</h2>
+          <p data-kit-desc>La rutina de día y de noche en una caja que se regala sola.</p>
+          <ol class="kit-beats">
+            <li class="is-on" data-beat="0"><b>01</b><span>Día: bruma, hialurónico, contorno, vitamina C y bloqueador.</span></li>
+            <li data-beat="1"><b>02</b><span>Noche: tónico, niacinamida y contorno.</span></li>
+            <li data-beat="2"><b>03</b><span>Una caja lista para regalar, con el café como hilo.</span></li>
+          </ol>
+          <div class="kit-price" data-kit-price></div>
+          <div class="kit-actions">
+            <button class="terrace-action" type="button" data-kit-add>Agregar a la bolsa</button>
+            <button class="kit-ghost" type="button" data-kit-quick>Ver el kit</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="promo-band">
+      <div class="wrap">
+        <p class="terrace-kicker">Atajos de la terraza</p>
+        <h2 class="terrace-display">Tres formas de empezar</h2>
+        <div class="promo-grid">
+          <article class="promo-card photo" style="background-image:url('./assets/hero-manizales/dia.webp')">
+            <div>
+              <p class="terrace-kicker">Mañana</p>
+              <h3>Ritual de día</h3>
+            </div>
+            <a class="terrace-action" href="#rituales">Ver ritual</a>
+          </article>
+          <article class="promo-card photo" style="background-image:url('./assets/hero-manizales/aurora.webp')">
+            <div>
+              <p class="terrace-kicker">Noche</p>
+              <h3>Luz de luna</h3>
+            </div>
+            <a class="terrace-action" href="#recorrido-nocturno">Volver a la terraza</a>
+          </article>
+          <div class="promo-diagonal">
+            <a href="#tienda"><img src="./assets/hero-manizales/coral.webp" alt=""><span>Tienda</span></a>
+            <a href="#bar"><img src="./assets/img/sensorial-bar.jpg" alt=""><span>Sensorial Bar</span></a>
+            <a href="#canela"><img src="./assets/img/tienda-nicho.jpg" alt=""><span>Canela</span></a>
+          </div>
+          <article class="promo-card photo" style="background-image:url('./assets/img/sensorial-bar.jpg')">
+            <div>
+              <p class="terrace-kicker">Manizales</p>
+              <h3>Probar antes de llevar</h3>
+            </div>
+            <a class="terrace-action" href="#bar">Visitar el bar</a>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="tc-shop" id="tienda">
+      <div class="wrap">
+        <div class="section-head">
+          <div>
+            <p class="terrace-kicker">Tienda</p>
+            <h2 class="terrace-display">Fórmulas con alma de café</h2>
+          </div>
+          <div class="filters" id="filters"></div>
+        </div>
+        <p class="shop-hint">Arrastra la estantería · se asoma la siguiente fórmula</p>
+        <div class="shop-rail" id="shopRail">
+          <div class="shop-track" id="grid"></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="bar" id="bar">
+      <div class="bar-bg" id="barBg" style="background-image:url('./assets/img/sensorial-bar.jpg')"></div>
+      <span class="float-tag" style="left:8%;top:22%">Estuco artesanal</span>
+      <span class="float-tag" style="right:10%;top:30%;animation-delay:1.5s">Luz cálida</span>
+      <span class="float-tag" style="right:22%;bottom:18%;animation-delay:3s">Aroma a café</span>
+      <div class="wrap">
+        <div>
+          <p class="terrace-kicker">Visítanos</p>
+          <h2 class="terrace-display" data-content="bar.title"></h2>
+          <p style="max-width:44ch;color:rgba(246,239,228,.85)" data-content="bar.text"></p>
+        </div>
+        <div class="bar-card">
+          <p class="terrace-kicker">Tienda física</p>
+          <dl>
+            <dt class="mono">Dónde</dt><dd data-setting="address"></dd>
+            <dt class="mono">Horario</dt><dd data-setting="hours"></dd>
+            <dt class="mono">Escríbenos</dt><dd data-setting="email"></dd>
+          </dl>
+          <div style="display:flex;gap:.6rem;flex-wrap:wrap">
+            <a class="terrace-action" id="mapsLink" target="_blank" rel="noopener">Cómo llegar</a>
+            <a class="kit-ghost" data-wa target="_blank" rel="noopener">WhatsApp</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section reviews" id="resenas">
+      <div class="wrap">
+        <div class="section-head">
+          <div>
+            <p class="terrace-kicker">Lo que dicen</p>
+            <h2 class="terrace-display">Belleza real, voces reales</h2>
+          </div>
+          <a class="g-summary" id="gSummary" target="_blank" rel="noopener"></a>
+        </div>
+      </div>
+      <div style="overflow:hidden;position:relative;z-index:2"><div class="rev-track" id="revTrack"></div></div>
+    </section>
+
+    <section class="section insta" id="instagram">
+      <div class="wrap">
+        <div class="section-head">
+          <div>
+            <p class="terrace-kicker">Comunidad</p>
+            <h2 class="terrace-display">Síguenos en <span id="igHandle">@tan_canela</span></h2>
+          </div>
+          <a class="terrace-action" id="igLink" target="_blank" rel="noopener">Ver Instagram</a>
+        </div>
+        <div class="ig-grid" id="igGrid"></div>
+      </div>
+    </section>
   </main>
-  <footer class="terrace-footer"><span>Tan Canela · Manizales</span><a href="./legacy-home.html#tienda">Ver toda la tienda ↗</a></footer>
+
+  <footer class="footer terrace-footer-full">
+    <div class="wrap">
+      <div class="news">
+        <div>
+          <p class="terrace-kicker">Club bajo el sol</p>
+          <h2 class="terrace-display">Rituales, lanzamientos y beneficios en tu correo</h2>
+        </div>
+        <form id="newsForm">
+          <input type="email" required placeholder="tu@correo.com" aria-label="Correo">
+          <button class="terrace-action" type="submit">Unirme</button>
+        </form>
+      </div>
+      <div class="foot-grid">
+        <div><a href="#recorrido-nocturno" class="brand" style="display:inline-flex"><span data-sun></span><b>tancanela</b></a><p style="color:rgba(246,239,228,.6);max-width:36ch">Cosmética natural colombiana con el café como protagonista. Hecho con amor en Manizales.</p></div>
+        <div><h5 class="terrace-kicker">Tienda</h5><a href="#tienda">Productos</a><a href="#rituales">Rituales</a><a href="#" data-open="wish">Lista de deseos</a><a href="#" data-open="cart">Bolsa</a></div>
+        <div><h5 class="terrace-kicker">Ayuda</h5><a href="#canela">Habla con Canela</a><a href="#" data-wa>WhatsApp</a><a href="#bar">Tienda física</a></div>
+        <div><h5 class="terrace-kicker">Síguenos</h5><a href="#" id="igFoot" target="_blank" rel="noopener">Instagram</a><a href="#resenas">Reseñas</a><a href="/pared">Otra vista del inicio</a><a href="/admin">Panel admin</a></div>
+      </div>
+      <div class="giant">tancanela</div>
+      <div class="legal"><span>© <span id="year"></span> Tan Canela · Todos los derechos reservados</span><span>Sitio v<span id="siteVersion"></span> · Desarrollado por Zoryn Digital</span></div>
+    </div>
+  </footer>
+
+  <a href="#canela" class="canela-fab" title="Habla con Canela" aria-label="Habla con Canela">C</a>
+  <a class="wa" data-wa target="_blank" rel="noopener" aria-label="Escríbenos por WhatsApp">
+    <span class="wave"></span><span class="wave"></span><span class="wave"></span>
+    <svg viewBox="0 0 32 32" fill="currentColor"><path d="M16 3a13 13 0 0 0-11.2 19.6L3 29l6.6-1.7A13 13 0 1 0 16 3zm0 23.7c-2 0-4-.6-5.7-1.6l-.4-.2-3.9 1 1-3.8-.3-.4A10.7 10.7 0 1 1 16 26.7zm5.9-8c-.3-.2-1.9-.9-2.2-1-.3-.1-.5-.2-.7.2-.2.3-.8 1-1 1.2-.2.2-.4.2-.7 0-.3-.2-1.4-.5-2.6-1.6-1-.9-1.6-1.9-1.8-2.2-.2-.3 0-.5.1-.7l.5-.6c.2-.2.2-.3.3-.6.1-.2 0-.4 0-.6l-1-2.4c-.3-.6-.5-.5-.7-.5h-.6c-.2 0-.6.1-.9.4-.3.3-1.2 1.1-1.2 2.8s1.2 3.2 1.4 3.5c.2.2 2.4 3.7 5.8 5.1 2.8 1.1 3.4.9 4 .8.6-.1 1.9-.8 2.2-1.5.3-.7.3-1.4.2-1.5-.1-.2-.3-.2-.6-.4z"/></svg>
+    <span class="wa-tip">¿Hablamos? ☀️</span>
+  </a>
 
   <div class="overlay" id="overlay"></div>
   <aside class="drawer" id="cartDrawer" aria-label="Tu bolsa">
@@ -117,7 +317,12 @@
     <div class="drawer-body" id="cartBody"></div>
     <div class="drawer-foot" id="cartFoot"></div>
   </aside>
+  <aside class="drawer" id="wishDrawer" aria-label="Lista de deseos">
+    <div class="drawer-head"><h3>Lista de deseos</h3><button type="button" class="close" data-close aria-label="Cerrar deseos">×</button></div>
+    <div class="drawer-body" id="wishBody"></div>
+  </aside>
   <div class="modal" id="modal"><div class="modal-box" id="modalBox"></div></div>
+  <div class="welcome" id="welcome"><div class="welcome-box" id="welcomeBox"></div></div>
   <div class="toasts" id="toasts" role="status"></div>
 </body>
 </html>

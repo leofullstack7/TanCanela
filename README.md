@@ -14,14 +14,18 @@ npm install
 npx prisma generate
 npm run db:push
 npm run db:seed
+npm run import:backup -- respaldo.json   # opcional, migra un JSON del panel
 npm run dev
 ```
 
 | Página | Ruta |
 |---|---|
-| Tienda | http://localhost:3000 |
+| Tienda (terraza, hero de video) | http://localhost:3000 |
+| Tienda (pared, segunda opción) | http://localhost:3000/pared |
 | Checkout | http://localhost:3000/checkout |
 | Panel | http://localhost:3000/admin/login (usuario del seed en `.env.local`) |
+
+**Render:** el Blueprint está en `render.yaml`. El servicio web usa `npm run start:render` y la base `tancanela-db`.
 
 **Modo archivo (solo prototipo):** aún puedes abrir `index.html` con `?local=1` o sin Next; los datos viven en `localStorage`.
 

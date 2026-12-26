@@ -17,9 +17,12 @@
   const close = card.querySelector('.terrace-close');
   const buy = card.querySelector('[data-product-buy]');
   const storeLink = document.querySelector('.terrace-footer a');
-  const storeUrl = location.protocol === 'file:' ? '../index.html#tienda' : './legacy-home.html#tienda';
-  storeLink.href = storeUrl;
-  document.querySelector('[data-terrace-shop]').href = storeUrl;
+  const storeUrl = document.getElementById('tienda')
+    ? '#tienda'
+    : (location.protocol === 'file:' ? '../index.html#tienda' : './legacy-home.html#tienda');
+  if (storeLink) storeLink.href = storeUrl;
+  const shopNav = document.querySelector('[data-terrace-shop]');
+  if (shopNav) shopNav.href = storeUrl;
   const spots = Array.from(stage.querySelectorAll('[data-spot]'));
   const periodButtons = stage.querySelectorAll('[data-time]');
   const ritualButtons = document.querySelectorAll('[data-ritual]');
@@ -330,12 +333,15 @@
       ritualDetail.querySelector('p').textContent = selectedRitual.description;
     });
   }
-  document.querySelector('.terrace-ritual-link').addEventListener('click', () => {
-    manualPeriod = selectedRitual.period;
-    updatePeriod();
-    select(selectedRitual.product);
-    spots[selectedRitual.product].focus({ preventScroll: true });
-  });
+  const ritualLink = document.querySelector('.terrace-ritual-link');
+  if (ritualLink) {
+    ritualLink.addEventListener('click', () => {
+      manualPeriod = selectedRitual.period;
+      updatePeriod();
+      select(selectedRitual.product);
+      spots[selectedRitual.product].focus({ preventScroll: true });
+    });
+  }
 
   TC.dbReady.then(() => {
     catalogReady = true;

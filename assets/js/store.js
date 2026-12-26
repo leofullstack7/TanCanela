@@ -281,6 +281,14 @@
       }).catch(function (e) { console.warn('[TC] sync', e); });
     }, 400);
   }
+  function apiPost(url, body) {
+    return fetch(url, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      credentials: 'include',
+      body: JSON.stringify(body || {})
+    }).then(function (r) { return r.json().then(function (j) { return { ok: r.ok, status: r.status, json: j }; }); });
+  }
   function persist() {
     if (apiMode) {
       pushApiSync();
@@ -354,7 +362,12 @@
     save: function () { persist(); emit('*'); },
     on: function (fn) { listeners.push(fn); },
     commit: commit,
-    reset: function () { localStorage.removeItem(KEY); DB = null; load(); emit('*'); },
+    reset: function () {
+      if (apiMode && window.__TC_ADMIN_SYNC) {
+        return fetch('/api/admin/reset', { method: 'POST', credentials: 'include' }).then(function () { location.reload(); });
+      }
+      localStorage.removeItem(KEY); DB = null; load(); emit('*');
+    },
     clearDemo: function () {
       var before = { customers: clone(DB.customers), orders: clone(DB.orders) };
       DB.customers = DB.customers.filter(function (c) { return !c.demo; });
@@ -414,6 +427,9 @@
       }
       if (eventType) c.events.push({ type: eventType, date: now(), data: eventData || {} });
       persist(); emit('crm');
+      if (apiMode && !window.__TC_ADMIN_SYNC && c.email) {
+        apiPost('/api/store/customers', { name: c.name, email: c.email, phone: c.phone, city: c.city, source: c.source, consent: c.consent, eventType: eventType, eventData: eventData }).catch(function (e) { console.warn('[TC] customer', e); });
+      }
       return c;
     },
     trackEvent: function (type, data) {
@@ -423,6 +439,9 @@
       DB.analytics.events.unshift({ type: type, date: now(), data: data || {} });
       if (DB.analytics.events.length > 300) DB.analytics.events.length = 300;
       persist();
+      if (apiMode && !window.__TC_ADMIN_SYNC) {
+        apiPost('/api/store/events', { type: type, data: data || {}, email: email || '' }).catch(function (e) { console.warn('[TC] event', e); });
+      }
     },
     trackVisit: function () {
       load();
@@ -433,6 +452,9 @@
       if (v) v.count++; else DB.analytics.visits.push({ date: today, count: 1 });
       if (DB.analytics.visits.length > 120) DB.analytics.visits.shift();
       persist();
+      if (apiMode && !window.__TC_ADMIN_SYNC) {
+        apiPost('/api/store/visits', {}).catch(function (e) { console.warn('[TC] visit', e); });
+      }
     },
 
     /* Cupones */
@@ -462,6 +484,31 @@
     orders: function () { load(); return DB.orders; },
     createOrder: function (o) {
       load();
+      if (apiMode && !window.__TC_ADMIN_SYNC) {
+        return apiPost('/api/store/orders', {
+          customer: o.customer,
+          items: (o.items || []).map(function (it) { return { productId: it.productId, variantId: it.variantId, qty: it.qty }; }),
+          couponCode: o.couponCode || '',
+          delivery: o.delivery,
+          payment: o.payment
+        }).then(function (res) {
+          if (res.status !== 503) {
+            if (!res.ok || !res.json.order) throw new Error((res.json && res.json.error) || 'No se pudo crear el pedido');
+            var order = res.json.order;
+            DB.orders.unshift(order);
+            (order.items || []).forEach(function (it) {
+              api.adjustStock(it.productId, it.variantId, -it.qty, 'Venta pedido #' + order.number, true);
+              var p = api.product(it.productId); if (p) p.sold = (p.sold || 0) + it.qty;
+            });
+            emit('pedidos');
+            return order;
+          }
+          return api.createOrderLocal(o);
+        });
+      }
+      return api.createOrderLocal(o);
+    },
+    createOrderLocal: function (o) {
       o.id = uid('o'); o.number = (DB.orders.reduce(function (m, x) { return Math.max(m, x.number); }, 1000)) + 1; o.date = now();
       var c = api.upsertCustomer({ name: o.customer.name, email: o.customer.email, phone: o.customer.phone, city: o.customer.city, source: 'Compra web' }, 'compra', { order: o.number, total: o.total });
       o.customerId = c.id;
@@ -473,6 +520,10 @@
       DB.orders.unshift(o);
       persist(); emit('pedidos');
       return o;
+    },
+    lookupCustomer: function (email) {
+      if (!apiMode || window.__TC_ADMIN_SYNC) return Promise.resolve(api.customerByEmail(email));
+      return apiPost('/api/store/customers/lookup', { email: email }).then(function (res) { return res.json && res.json.customer; }).catch(function () { return null; });
     },
     setOrderStatus: function (id, status) {
       var o = DB.orders.find(function (x) { return x.id === id; }); if (!o) return;
@@ -489,7 +540,8 @@
   window.TC.dbReady = new Promise(function (resolve) {
     function done() { resolve(api); }
     if (!apiMode) { load(); return done(); }
-    fetch('/api/store/bootstrap', { cache: 'no-store' })
+    var bootUrl = window.__TC_ADMIN_SYNC ? '/api/admin/bootstrap' : '/api/store/bootstrap';
+    fetch(bootUrl, { cache: 'no-store', credentials: 'include' })
       .then(function (r) { return r.ok ? r.json() : null; })
       .then(function (data) {
         if (data && data.meta) DB = data;
