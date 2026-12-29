@@ -40,6 +40,7 @@ export async function upsertProductRecord(p: LegacyProduct) {
         sold: p.sold ?? 0,
         sku: p.sku ?? null,
         attributes: (p.attributes ?? []) as object,
+        page: (p.page ?? {}) as object,
         createdAt: parseDate(p.createdAt) ?? new Date(),
       },
       update: {
@@ -63,6 +64,7 @@ export async function upsertProductRecord(p: LegacyProduct) {
         sold: p.sold ?? 0,
         sku: p.sku ?? null,
         attributes: (p.attributes ?? []) as object,
+        page: (p.page ?? undefined) as object | undefined,
       },
     });
     if (images.length) {

@@ -46,6 +46,7 @@ export type LegacyProduct = {
   attributes?: { name: string; values: string[] }[];
   variants?: LegacyVariant[];
   createdAt?: string;
+  page?: unknown;
 };
 
 export type LegacyVariant = {

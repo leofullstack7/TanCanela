@@ -293,11 +293,15 @@ input, textarea, select { font: inherit; color: inherit; }
 .card { position: relative; perspective: 900px; }
 .card-in { position: relative; border-radius: 24px; background: linear-gradient(160deg, #f8f1e6, #eadcc5); overflow: hidden; transform-style: preserve-3d; transition: transform .6s var(--ease-out), box-shadow .6s; box-shadow: 0 10px 30px rgba(60, 40, 25, .08); }
 .card:hover .card-in { box-shadow: 0 30px 60px rgba(60, 40, 25, .22); }
-.card-media { position: relative; height: 300px; display: grid; place-items: center; overflow: hidden; background: radial-gradient(ellipse at 50% 18%, #fff7ea, transparent 60%), radial-gradient(ellipse at 50% 100%, rgba(185, 149, 121, .35), transparent 60%); }
+.card-media { position: relative; aspect-ratio: 3 / 4; display: grid; place-items: center; overflow: hidden; background: radial-gradient(ellipse at 50% 18%, #fff7ea, transparent 60%), radial-gradient(ellipse at 50% 100%, rgba(185, 149, 121, .35), transparent 60%); }
 .card-media .tc-svgwrap { width: 120px; transition: transform .9s var(--ease-out); transform: translateZ(40px); }
-.card-media img { width: 100%; height: 100%; object-fit: cover; transition: transform 1.2s var(--ease-out); }
+.card-media > a { display: grid; place-items: center; width: 100%; height: 100%; min-height: 0; }
+.card-media img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; transition: transform 1.2s var(--ease-out); }
 .card:hover .card-media .tc-svgwrap { transform: translateZ(60px) translateY(-10px) rotate(-4deg) scale(1.06); }
-.card:hover .card-media img { transform: scale(1.08); }
+.card:hover .card-media img { transform: scale(1.03); }
+.card h3 a { color: inherit; text-decoration: none; }
+.card h3 a:hover { text-decoration: underline; }
+.pm-page { display: inline-block; margin: 0 0 1rem; color: inherit; font-size: .85rem; }
 .card-media::before { content: ''; position: absolute; top: -40%; left: 50%; width: 160px; margin-left: -80px; height: 120%; background: linear-gradient(180deg, rgba(255, 240, 205, .9), transparent); clip-path: polygon(40% 0, 60% 0, 100% 100%, 0 100%); opacity: 0; transition: opacity .8s; mix-blend-mode: screen; z-index: 1; pointer-events: none; }
 .card:hover .card-media::before { opacity: .8; }
 .card-glare { position: absolute; inset: 0; pointer-events: none; background: radial-gradient(circle at var(--gx, 50%) var(--gy, 50%), rgba(255, 255, 255, .35), transparent 45%); opacity: 0; transition: opacity .4s; z-index: 2; }
@@ -487,7 +491,7 @@ input, textarea, select { font: inherit; color: inherit; }
 .close:hover { transform: rotate(90deg); background: rgba(0, 0, 0, .06); }
 .line { display: grid; grid-template-columns: 72px 1fr auto; gap: 1rem; padding: 1rem 0; border-bottom: 1px solid rgba(43, 33, 27, .08); align-items: center; animation: slideIn .6s var(--ease-out) both; }
 @keyframes slideIn { from { opacity: 0; transform: translateX(30px); } }
-.line .thumb { width: 72px; height: 86px; border-radius: 14px; background: linear-gradient(160deg, #fbf5ec, #e8d8c0); display: grid; place-items: center; overflow: hidden; }
+.line .thumb { width: 72px; height: 96px; border-radius: 14px; background: linear-gradient(160deg, #fbf5ec, #e8d8c0); display: grid; place-items: center; overflow: hidden; }
 .line .thumb .tc-svgwrap { width: 40px; } .line .thumb img { width: 100%; height: 100%; object-fit: cover; }
 .line h4 { margin: 0; font-family: var(--serif); font-weight: 500; font-size: 1.2rem; line-height: 1.1; }
 .line small { color: #85725f; }
@@ -512,10 +516,10 @@ input, textarea, select { font: inherit; color: inherit; }
 .pm-media { position: relative; min-height: 520px; background: radial-gradient(ellipse at 50% 20%, #fff8ec, #e4d2b6 70%); display: grid; place-items: center; overflow: hidden; }
 .pm-media .main-vis { width: 100%; height: 100%; display: grid; place-items: center; transition: opacity .4s; }
 .pm-media .main-vis .tc-svgwrap { width: 170px; animation: bob 6s ease-in-out infinite; }
-.pm-media .main-vis img { width: 100%; height: 100%; object-fit: cover; position: absolute; inset: 0; }
+.pm-media .main-vis img { width: 100%; height: 100%; object-fit: contain; position: absolute; inset: 0; }
 @keyframes bob { 50% { transform: translateY(-14px) rotate(2deg); } }
 .thumbs { position: absolute; left: 16px; bottom: 16px; display: flex; gap: .5rem; z-index: 2; }
-.thumbs button { width: 54px; height: 54px; border-radius: 12px; overflow: hidden; border: 2px solid transparent; background: #fff; transition: border .3s, transform .3s; }
+.thumbs button { width: 45px; height: 60px; padding: 0; border-radius: 12px; overflow: hidden; border: 2px solid transparent; background: #fff; transition: border .3s, transform .3s; }
 .thumbs button.on { border-color: var(--ink); transform: translateY(-3px); }
 .thumbs img { width: 100%; height: 100%; object-fit: cover; }
 .pm-info { padding: 2.6rem 2.4rem; }

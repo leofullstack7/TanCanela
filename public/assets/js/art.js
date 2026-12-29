@@ -87,7 +87,11 @@
 
   /* Imagen principal: foto si existe, si no la ilustración. */
   function productVisual(p, cls) {
-    if (p.images && p.images.length) return '<img class="' + (cls || '') + '" src="' + p.images[0] + '" alt="' + p.name + '" loading="lazy">';
+    if (p.images && p.images.length) {
+      var src = p.images[0], alt = ((p.page || {}).alts || {})[src] || p.name;
+      var set = /^\/assets\/productos\/.+\.webp$/.test(src) ? ' srcset="' + src.replace(/\.webp$/, '-600.webp') + ' 600w, ' + src + ' 1086w" sizes="(max-width: 700px) 90vw, 360px"' : '';
+      return '<img class="' + (cls || '') + '" src="' + src + '"' + set + ' alt="' + String(alt).replace(/"/g, '&quot;') + '" loading="lazy" decoding="async">';
+    }
     return '<div class="tc-svgwrap ' + (cls || '') + '">' + bottle(p) + '</div>';
   }
 

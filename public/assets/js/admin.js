@@ -35,7 +35,7 @@
     var t = document.createElement('div'); t.className = 'toast ' + (type || ''); t.innerHTML = msg; $('#toasts').appendChild(t);
     setTimeout(function () { t.classList.add('out'); setTimeout(function () { t.remove(); }, 400); }, 2600);
   };
-  A.src = function (s) { return !s ? '' : /^(data:|https?:|blob:)/.test(s) ? s : '../' + s; };
+  A.src = function (s) { return !s ? '' : /^(data:|https?:|blob:|\/)/.test(s) ? s : '../' + s; };
   A.visual = function (p) { return '<div class="thumb">' + (p.images && p.images.length ? '<img src="' + A.src(p.images[0]) + '" alt="">' : '<div class="tc-svgwrap">' + art.bottle(p) + '</div>') + '</div>'; };
   A.date = function (d, withTime) { if (!d) return '—'; var x = new Date(d); return x.toLocaleDateString('es-CO', { day: 'numeric', month: 'short', year: withTime ? undefined : 'numeric' }) + (withTime ? ' · ' + x.toLocaleTimeString('es-CO', { hour: '2-digit', minute: '2-digit' }) : ''); };
   A.ago = function (d) { var s = (Date.now() - new Date(d)) / 1000; if (s < 60) return 'hace un momento'; if (s < 3600) return 'hace ' + Math.floor(s / 60) + ' min'; if (s < 86400) return 'hace ' + Math.floor(s / 3600) + ' h'; return 'hace ' + Math.floor(s / 86400) + ' d'; };

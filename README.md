@@ -23,6 +23,7 @@ npm run dev
 | Tienda (terraza, hero de video) | http://localhost:3000 |
 | Tienda (pared, segunda opción) | http://localhost:3000/pared |
 | Checkout | http://localhost:3000/checkout |
+| Página de producto | http://localhost:3000/producto/niacinamida |
 | Panel | http://localhost:3000/admin/login (usuario del seed en `.env.local`) |
 
 **Render:** el Blueprint está en `render.yaml`. El servicio web usa `npm run start:render` y la base `tancanela-db`.

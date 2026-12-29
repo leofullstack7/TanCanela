@@ -3,6 +3,19 @@
 Formato: [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/) · Versionado semántico del **código**.
 (El panel lleva además su propia versión de **contenido** —v1.0.x— que sube con cada cambio hecho desde Versiones.)
 
+## [0.5.0] · 2026-12-29 · Brochure 2026 y página por producto
+
+### Agregado
+- Página propia en `/producto/[slug]` para cada producto, incluidos los que se creen en el panel, con tres estilos (arco, editorial, sereno), galería, compra y carrito.
+- Banner por producto para computador (1920 × 640) y celular (1080 × 900), editable en Productos → Página. Sin imagen se dibuja uno automático.
+- Campos de la ficha: descripción corta, beneficios, contenido neto, frecuencia, tipo de piel y precauciones.
+- Fotografías de Bruma Rosas, Ácido Hialurónico, Niacinamida, Aurora Boreal y Pomelo (originales en `assets-originales/`).
+
+### Cambiado
+- Precios, presentaciones, descripciones e ingredientes de esos cinco productos según Brochure2026.pdf (`prisma/apply-brochure-2026.ts`, se aplica una sola vez).
+- Las fotos de tienda, vista rápida, carrito y panel se muestran en 3:4 sin recortes.
+- `package.json` es 0.5.0.
+
 ## [0.4.2] · 2026-12-26 · Conexión a Render
 
 ### Agregado

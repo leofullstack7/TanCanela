@@ -106,6 +106,7 @@ export async function buildLegacyDb(): Promise<LegacyDb> {
         sku: v.sku ?? undefined,
       })),
       createdAt: p.createdAt.toISOString(),
+      page: p.page ?? {},
     })),
     attributeLibrary: attributeLibrary.map((a) => ({ name: a.name, values: a.values })),
     stockMoves: stockMoves.map((m) => ({

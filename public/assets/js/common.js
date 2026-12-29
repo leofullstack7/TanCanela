@@ -229,7 +229,8 @@
         (imgs.length > 1 ? '<div class="thumbs">' + imgs.map(function (s, i) { return '<button data-img="' + i + '" class="' + (i === imgIdx ? 'on' : '') + '"><img src="' + s + '" alt=""></button>'; }).join('') + '</div>' : '') + '</div>' +
         '<div class="pm-info"><div class="mono" style="color:var(--canela)">' + esc(p.category) + '</div><h2>' + esc(p.name) + '</h2><div class="sub">' + esc(p.subtitle) + '</div>' +
         '<div class="price">' + (dp.compare ? '<s>' + money(dp.compare) + '</s>' : '') + money(dp.price) + (dp.discount ? '<small>' + esc(dp.discount.name) + '</small>' : '') + (dp.lot ? '<small style="background:var(--olive);color:var(--ink)">−' + dp.lot.value + '% llevando ' + dp.lot.minQty + '+</small>' : '') + '</div>' +
-        '<p>' + esc(p.description) + '</p>' +
+        '<p>' + esc((p.page && p.page.short) || p.description) + '</p>' +
+        '<a class="pm-page" href="/producto/' + encodeURIComponent(p.slug) + '" target="_top">Ver la página del producto →</a>' +
         (p.attributes || []).map(function (a) {
           return '<div class="opt-group"><label class="mono">' + esc(a.name) + ': <b style="letter-spacing:0;text-transform:none;font-family:var(--sans)">' + esc(sel[a.name]) + '</b></label><div class="opts">' + a.values.map(function (val) {
             var test = Object.assign({}, sel); test[a.name] = val;
@@ -241,7 +242,7 @@
         '<div class="pm-actions"><div class="qty"><button data-mq="-1">−</button><span>' + qty + '</span><button data-mq="1">+</button></div>' +
         '<button class="btn btn-dark" id="pmAdd" ' + (stock <= 0 ? 'disabled' : '') + '>Agregar al carrito <span class="arrow">→</span></button>' +
         '<button class="wish ' + (TC.wish.has(p.id) ? 'on' : '') + '" style="position:static" data-wish="' + p.id + '"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/></svg></button></div>' +
-        '<div class="tabs"><div class="tab-btns"><button class="on" data-tab="0">Ingredientes</button><button data-tab="1">Modo de uso</button><button data-tab="2">Envíos</button></div>' +
+        '<div class="tabs"><div class="tab-btns"><button class="on" data-tab="0">Ingredientes</button>' + (p.howTo ? '<button data-tab="1">Modo de uso</button>' : '') + '<button data-tab="2">Envíos</button></div>' +
         '<div class="tab-panel" data-panel="0"><div class="ing-list">' + (p.ingredients || []).map(function (g) { return '<span>' + g.icon + ' ' + esc(g.name) + '</span>'; }).join('') + '</div></div>' +
         '<div class="tab-panel" data-panel="1" hidden>' + esc(p.howTo || '') + '</div>' +
         '<div class="tab-panel" data-panel="2" hidden>Envíos a toda Colombia en 2 a 5 días hábiles. Gratis desde ' + money(db.raw().settings.freeShippingFrom) + '. En Manizales puedes recoger en el Sensorial Bar.</div></div></div>';

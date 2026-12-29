@@ -2,7 +2,7 @@
   const products = [
     { image: 'fotoprotector', slug: 'fotoprotector-mineral', name: 'Fotoprotector mineral', type: 'Protección solar · 55 ml', description: 'Fotoprotector mineral SPF 50+ para tu ritual de día.' },
     { image: 'aurora', slug: 'aurora-boreal', name: 'Aurora Boreal', type: 'Tónico · 30 ml', description: 'Tónico facial iluminador para tu ritual de noche.' },
-    { image: 'pomelo', slug: 'pomelo-vitamina-c', name: 'Sérum de vitamina C Pomelo', type: 'Cuidado facial · 50 ml', description: 'Sérum con vitamina C y pomelo, presentado en perlas turquesa.' },
+    { image: 'pomelo', slug: 'pomelo-vitamina-c', name: 'Sérum de vitamina C Pomelo', type: 'Cuidado facial · 50 ml', description: 'Sérum antioxidante con vitamina C y pomelo.' },
     { image: 'rosas', slug: 'perfume-mist-rosas-brisa-fresca', name: 'Rosas Brisa Fresca', type: 'Perfume Mist · 125 ml', description: 'Una bruma perfumada con aroma a rosas.' },
     { image: 'coral', slug: 'brillo-coral', name: 'Brillo Coral', type: 'Perfume · 50 ml', description: 'Una fragancia en un frasco transparente con remolinos coral.' },
   ];

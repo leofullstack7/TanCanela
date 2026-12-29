@@ -84,12 +84,26 @@
     }
   });
 
+  function pageTab(pg) {
+    var field = function (label, key, rows) { return '<label class="field"><span>' + label + '</span><textarea data-pg="' + key + '" rows="' + rows + '">' + esc(key === 'benefits' ? (pg.benefits || []).join('\n') : pg[key] || '') + '</textarea></label>'; };
+    var hero = function (title, hint, key) { return '<div><div class="section-title">' + title + '</div><p class="muted" style="font-size:.8rem;margin-top:-.4rem">' + hint + '</p><div data-hero="' + key + '"></div></div>'; };
+    return '<div class="tabp" data-p="w"><p class="muted" style="margin-top:0">Cada producto tiene su propia página, que se crea sola al guardar.</p>' +
+      '<div class="grid g-2e">' + hero('Banner en computador', '1920 × 640 px (3:1), JPG, PNG o WebP. Deja el producto y el texto lejos de los bordes.', 'heroDesktop') +
+      hero('Banner en celular', '1080 × 900 px (6:5). Si no lo subes, se recorta el de computador.', 'heroMobile') + '</div>' +
+      '<label class="field" style="max-width:260px"><span>Estilo de la página</span><select data-pg="style">' + [['auto', 'Automático'], ['arco', 'Arco cálido'], ['editorial', 'Editorial'], ['sereno', 'Sereno']].map(function (o) { return '<option value="' + o[0] + '"' + ((pg.style || 'auto') === o[0] ? ' selected' : '') + '>' + o[1] + '</option>'; }).join('') + '</select></label>' +
+      field('Descripción corta (tarjetas, vista rápida y buscadores)', 'short', 2) +
+      field('Beneficios (uno por línea)', 'benefits', 5) +
+      '<div class="row">' + field('Contenido neto (si no hay variaciones)', 'size', 1) + field('Frecuencia de uso', 'frequency', 1) + '</div>' +
+      field('Tipo de piel recomendado', 'skinType', 2) + field('Precauciones', 'precautions', 2) + '</div>';
+  }
+
   function editProduct(id) {
     var orig = id ? db.product(id) : null;
     var p = orig ? A.clone(orig) : { id: '', slug: '', name: '', subtitle: '', category: 'Sérums', needs: [], price: 0, comparePrice: null, description: '', howTo: '', ingredients: [], images: [], svg: { type: 'dropper', glass: '#e8d8c0', liquid: '#c48a68', cap: '#f3efe8' }, attributes: [], variants: [], stock: 0, lowStock: 5, active: true, onShelf: true, featured: false, sku: '', order: D().products.length, shelfUse: 'svg' };
+    var pg = p.page = Object.assign({}, p.page);
     var cats = Array.from(new Set(D().products.map(function (x) { return x.category; }).concat(['Sérums', 'Rostro', 'Ojos', 'Sol', 'Tónicos', 'Kits', 'Corporal'])));
     var s = A.sheet(A.sheetHead(orig ? p.name : 'Nuevo producto', orig ? 'Editar producto' : 'Crear producto') +
-      '<div class="sheet-body"><div class="tabs"><button class="on" data-t="g">General</button><button data-t="f">Fotos</button><button data-t="v">Precio y variaciones</button><button data-t="i">Ficha</button>' + (orig ? '<button data-t="h">Historial</button>' : '') + '</div>' +
+      '<div class="sheet-body"><div class="tabs"><button class="on" data-t="g">General</button><button data-t="f">Fotos</button><button data-t="v">Precio y variaciones</button><button data-t="i">Ficha</button><button data-t="w">Página</button>' + (orig ? '<button data-t="h">Historial</button>' : '') + '</div>' +
       '<div class="tabp on" data-p="g"><div class="row"><label class="field"><span>Nombre</span><input name="name" value="' + esc(p.name) + '"></label><label class="field"><span>Subtítulo</span><input name="subtitle" value="' + esc(p.subtitle) + '"></label></div>' +
       '<div class="row"><label class="field"><span>Categoría</span><input name="category" list="cats" value="' + esc(p.category) + '"><datalist id="cats">' + cats.map(function (c) { return '<option>' + esc(c) + '</option>'; }).join('') + '</datalist></label><label class="field"><span>SKU base</span><input name="sku" value="' + esc(p.sku) + '"></label><label class="field"><span>Orden en tienda</span><input name="order" type="number" value="' + (p.order || 0) + '"></label></div>' +
       '<label class="field"><span>Descripción</span><textarea name="description" rows="4">' + esc(p.description) + '</textarea></label>' +
@@ -105,8 +119,9 @@
       '<div id="varWrap"></div></div>' +
       '<div class="tabp" data-p="i"><div class="field"><span>¿Para qué necesidades sirve? (alimenta los filtros y al chat Canela)</span><div id="needs">' + NEEDS.map(function (n) { return '<label class="tag" style="cursor:pointer"><input type="checkbox" class="checkbox" value="' + n[0] + '" ' + ((p.needs || []).indexOf(n[0]) > -1 ? 'checked' : '') + '> ' + n[1] + '</label>'; }).join(' ') + '</div></div>' +
       '<label class="field"><span>Modo de uso</span><textarea name="howTo" rows="3">' + esc(p.howTo) + '</textarea></label><div class="section-title">Ingredientes destacados</div><div id="ings"></div><button class="btn btn-ghost btn-sm" id="ingAdd">' + A.icon('plus') + ' Ingrediente</button></div>' +
+      pageTab(pg) +
       (orig ? '<div class="tabp" data-p="h"><div class="timeline">' + (D().versions.filter(function (x) { return x.snapshot && x.snapshot.id === p.id; }).map(function (x) { return '<div class="tl"><div class="when">' + A.date(x.date, true) + ' · v' + x.version + '</div><b>' + esc(x.summary) + '</b></div>'; }).join('') || '<p class="muted">Sin cambios registrados todavía.</p>') + '</div><div class="section-title">Movimientos de stock</div>' + (D().stockMoves.filter(function (m) { return m.productId === p.id; }).slice(0, 30).map(function (m) { return '<div class="feed-item"><span class="dot">' + (m.qty > 0 ? '+' : '−') + '</span><div style="flex:1">' + esc(m.reason) + '<br><small class="muted">' + A.date(m.date, true) + '</small></div><b>' + (m.qty > 0 ? '+' : '') + m.qty + '</b></div>'; }).join('') || '<p class="muted">Sin movimientos.</p>') + '</div>' : '') +
-      '</div><div class="sheet-foot">' + (orig ? '<a class="btn btn-ghost" target="_blank" href="../index.html#tienda" style="margin-right:auto">Ver en la tienda ↗</a>' : '') + '<button class="btn btn-ghost" data-x>Cancelar</button><button class="btn btn-gold" id="psave">Guardar producto</button></div>');
+      '</div><div class="sheet-foot">' + (orig ? '<a class="btn btn-ghost" target="_blank" href="/producto/' + encodeURIComponent(p.slug) + '" style="margin-right:auto">Ver página ↗</a>' : '') + '<button class="btn btn-ghost" data-x>Cancelar</button><button class="btn btn-gold" id="psave">Guardar producto</button></div>');
 
     /* -- fotos -- */
     function drawPhotos() {
@@ -135,6 +150,24 @@
       Promise.all(arr.map(function (f) { return A.compress(f, 1000); })).then(function (urls) { p.images = p.images.concat(urls); drawPhotos(); A.toast('Fotos listas ☀'); });
     }
     drawPhotos();
+
+    /* -- banners de la página -- */
+    function drawHero(key) {
+      var box = $('[data-hero="' + key + '"]', s);
+      box.innerHTML = (pg[key] ? '<img src="' + A.src(pg[key]) + '" alt="" style="width:100%;border-radius:12px;display:block;margin-bottom:.5rem;aspect-ratio:' + (key === 'heroDesktop' ? '3/1' : '6/5') + ';object-fit:cover">' : '<p class="muted">Sin imagen: se usa el banner diseñado automáticamente.</p>') +
+        '<label class="btn btn-ghost btn-sm">Subir imagen<input type="file" accept="image/*" hidden></label>' + (pg[key] ? ' <button type="button" class="btn btn-ghost btn-sm">Quitar</button>' : '');
+      $('input', box).onchange = function (e) {
+        var file = e.target.files[0]; if (!file) return;
+        A.toast('Optimizando banner…');
+        A.compress(file, key === 'heroDesktop' ? 1920 : 1080).then(function (url) {
+          if (window.__TC_ADMIN_SYNC && /^data:/.test(url)) return A.toast('No se pudo subir la imagen. Intenta con una más liviana.', 'error');
+          pg[key] = url; drawHero(key);
+        });
+      };
+      var rm = $('button', box); if (rm) rm.onclick = function () { delete pg[key]; drawHero(key); };
+    }
+    drawHero('heroDesktop'); drawHero('heroMobile');
+
     function drawSvg() { p.svg = p.svg || {}; $$('[data-svg]', s).forEach(function (i) { p.svg[i.dataset.svg] = i.value; }); $('#svgPrev', s).innerHTML = art.bottle(p); }
     $$('[data-svg]', s).forEach(function (i) { i.oninput = drawSvg; }); drawSvg();
 
@@ -211,7 +244,12 @@
       if (!p.name) return A.toast('El producto necesita un nombre', 'error');
       if (p.variants.length) { if (p.variants.some(function (x) { return !(+x.price > 0); })) return A.toast('Cada combinación necesita precio', 'error'); p.price = Math.min.apply(null, p.variants.map(function (x) { return +x.price; })); }
       else if (!(p.price > 0)) return A.toast('Define un precio', 'error');
-      if (!p.slug) p.slug = p.name.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
+      if (!p.slug) p.slug = p.name.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '') || 'producto';
+      // La dirección de la página debe ser única
+      var baseSlug = p.slug, n = 2;
+      while (D().products.some(function (x) { return x.slug === p.slug && x.id !== p.id; })) p.slug = baseSlug + '-' + n++;
+      $$('[data-pg]', s).forEach(function (i) { pg[i.dataset.pg] = i.value.trim(); });
+      pg.benefits = (pg.benefits || '').split('\n').map(function (x) { return x.trim(); }).filter(Boolean);
       if (!p.id) p.id = 'p_' + p.slug + '_' + Date.now().toString(36).slice(-4);
       // registrar movimientos si cambió el stock desde el editor
       if (orig) {

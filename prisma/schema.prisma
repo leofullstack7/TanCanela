@@ -115,6 +115,7 @@ model Product {
   sold         Int              @default(0)
   sku          String?
   attributes   Json             @default("[]")
+  page         Json             @default("{}")
   createdAt    DateTime         @default(now())
   updatedAt    DateTime         @updatedAt
   images       ProductImage[]

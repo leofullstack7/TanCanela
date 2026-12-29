@@ -34,10 +34,10 @@
     else if (stock <= (p.lowStock || 5)) badges += '<span class="badge low">Últimas ' + stock + '</span>';
     if (p.featured) badges += '<span class="badge">Favorito</span>';
     return '<article class="card" data-d="' + (i % 4) + '"><div class="card-in" data-tilt>' +
-      '<div class="card-media" data-quick="' + p.id + '">' + art.productVisual(p) + '<button class="btn btn-light btn-sm quick" data-quick="' + p.id + '">Vista rápida</button></div>' +
+      '<div class="card-media"><a href="/producto/' + encodeURIComponent(p.slug) + '" target="_top">' + art.productVisual(p) + '</a><button class="btn btn-light btn-sm quick" data-quick="' + p.id + '">Vista rápida</button></div>' +
       '<div class="card-badges">' + badges + '</div>' +
       '<button class="wish ' + (TC.wish.has(p.id) ? 'on' : '') + '" data-wish="' + p.id + '" aria-label="Agregar a deseos"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/></svg></button>' +
-      '<div class="card-body"><div class="cat">' + esc(p.category) + '</div><h3>' + esc(p.name) + '</h3><div class="sub">' + esc(p.subtitle) + '</div>' +
+      '<div class="card-body"><div class="cat">' + esc(p.category) + '</div><h3><a href="/producto/' + encodeURIComponent(p.slug) + '" target="_top">' + esc(p.name) + '</a></h3><div class="sub">' + esc(p.subtitle) + '</div>' +
       '<div class="card-foot"><div class="price">' + TC.priceHTML(p) + '</div><button class="add-btn" ' + (stock <= 0 ? 'disabled style="opacity:.4"' : '') + ' data-add="' + p.id + '" aria-label="Agregar al carrito"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 5v14M5 12h14"/></svg></button></div></div>' +
       '<div class="card-glare"></div></div></article>';
   }

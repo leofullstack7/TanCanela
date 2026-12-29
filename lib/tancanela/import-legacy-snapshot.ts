@@ -50,10 +50,11 @@ export async function importLegacySnapshot(db: LegacyDb): Promise<void> {
           sold: p.sold ?? 0,
           sku: p.sku ?? null,
           attributes: (p.attributes ?? []) as object,
+          page: (p.page ?? {}) as object,
           createdAt: parseDate(p.createdAt) ?? new Date(),
           images: {
             create: (p.images ?? []).map((url, i) => ({
-              url: url.startsWith("/") ? url : `/${url.replace(/^assets\//, "assets/")}`,
+              url: url.startsWith("/") || /^(https?|data):/.test(url) ? url : `/${url.replace(/^assets\//, "assets/")}`,
               sortOrder: i,
             })),
           },
