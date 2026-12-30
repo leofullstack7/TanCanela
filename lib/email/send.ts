@@ -28,7 +28,7 @@ export function emailProvider(): EmailProvider | null {
 
 /** Acepta EMAIL_FROM como `correo@dominio` o como `Nombre <correo@dominio>`. */
 export function emailSender(): { email: string; name: string } {
-  const raw = process.env.EMAIL_FROM?.trim() || "hola@tancanela.co";
+  const raw = process.env.EMAIL_FROM?.trim() || "hola@tancanela.com";
   const name = process.env.EMAIL_FROM_NAME?.trim() || "Tan Canela";
   const match = raw.match(/^(.*?)<([^>]+)>$/);
   if (!match) return { email: raw, name };

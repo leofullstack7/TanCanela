@@ -37,7 +37,7 @@ Todo lo que necesita credenciales, cuentas o información de Tan Canela. Mientra
 ## 4. Envío de correos (email marketing y transaccionales)
 
 - [x] Proveedor: **Resend** (Brevo queda como alternativa si solo existe `BREVO_API_KEY`).
-- [ ] Dominio verificado (SPF, DKIM, DMARC) — requiere el **dominio** del cliente.
+- [ ] Verificar **tancanela.com** en Resend (SPF, DKIM, DMARC). Al 30 dic 2026 no está verificado; el dominio aún apunta a una tienda de Shopify cerrada.
 - [ ] En Render: `RESEND_API_KEY`, `EMAIL_FROM` (correo del dominio verificado) y `ORDER_NOTIFY_EMAIL`. Luego, probar desde Panel → Contenido → Ajustes.
 - [x] Endpoint `/api/admin/email` recibe `{ campaign, recipients[] }`. Sin llave, la campaña queda en cola.
 - [x] Correos transaccionales: confirmación de pedido y aviso a la tienda.
@@ -66,7 +66,7 @@ Todo lo que necesita credenciales, cuentas o información de Tan Canela. Mientra
 
 ## 8. Lanzamiento
 
-- [ ] Dominio (ej. tancanela.co) y DNS apuntando a Render.
+- [ ] Dominio (ej. tancanela.com) y DNS apuntando a Render.
 - [ ] Borrar datos demo (Versiones → Respaldos y datos).
 - [ ] Google Analytics / Meta Pixel (IDs del cliente).
 - [x] Sitemap y robots.

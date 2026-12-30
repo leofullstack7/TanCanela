@@ -181,7 +181,7 @@
       meta: { schema: 1, createdAt: now(), version: SITE_VERSION_BASE, versionCounter: 0, demo: true },
       settings: {
         brand: 'Tan Canela', whatsapp: '573234154472', whatsappMessage: 'Hola Tan Canela ☀️ quiero saber más de sus productos',
-        instagram: 'tan_canela', email: 'hola@tancanela.co', address: 'Edificio Arcobaleno, Manizales, Caldas',
+        instagram: 'tan_canela', email: 'hola@tancanela.com', address: 'Edificio Arcobaleno, Manizales, Caldas',
         hours: 'Lunes a sábado · 10:00 a. m. – 7:00 p. m.', mapsUrl: 'https://maps.google.com/?q=Edificio+Arcobaleno+Manizales',
         shippingFlat: 12000, freeShippingFrom: 200000, adminPin: 'canela2026', currency: 'COP'
       },

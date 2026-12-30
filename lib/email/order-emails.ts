@@ -33,7 +33,7 @@ export async function readStoreEmailData(): Promise<{ store: StoreEmailData; not
       instagram: str(settings.instagram),
       transferInfo: str(settings.transferInfo),
     },
-    notifyEmail: str(settings.orderNotifyEmail) || str(process.env.ORDER_NOTIFY_EMAIL) || str(settings.email),
+    notifyEmail: str(settings.orderNotifyEmail) || str(process.env.ORDER_NOTIFY_EMAIL),
   };
 }
 
