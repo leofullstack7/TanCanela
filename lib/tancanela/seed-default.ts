@@ -333,7 +333,7 @@ export function buildDefaultSnapshot(): LegacyDb {
     meta: { schema: 1, createdAt: now(), version: SITE_VERSION_BASE, versionCounter: 0, demo: true },
     settings: {
       brand: "Tan Canela",
-      whatsapp: "573000000000",
+      whatsapp: "573234154472",
       whatsappMessage: "Hola Tan Canela ☀️ quiero saber más de sus productos",
       instagram: "tan_canela",
       email: "hola@tancanela.co",

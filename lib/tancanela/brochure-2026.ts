@@ -1,5 +1,5 @@
 /**
- * Datos oficiales tomados de Brochure2026.pdf (páginas 5, 6, 8, 10, 11 y 12).
+ * Datos oficiales tomados de Brochure2026.pdf (páginas 5 a 13).
  * Lo que el brochure no trae (tipo de piel, frecuencia, precauciones) queda vacío.
  */
 import type { ProductPageData } from "@/lib/tancanela/product-page";
@@ -7,8 +7,9 @@ import type { ProductPageData } from "@/lib/tancanela/product-page";
 export type BrochureProduct = {
   id: string;
   name: string;
-  subtitle: string;
-  needs: string[];
+  /** Si se omiten, se conservan los que tenga el producto. */
+  subtitle?: string;
+  needs?: string[];
   description: string;
   /** Solo se conserva una indicación previa cuando protege a quien usa el producto. */
   howTo: string;
@@ -140,5 +141,61 @@ export const BROCHURE_2026: BrochureProduct[] = [
       { file: "tancanela-pomelo-vitamina-c-50ml-arco", alt: "Sérum Pomelo vitamina C Tan Canela frente a un arco de piedra y cristal ámbar" },
       { file: "tancanela-pomelo-vitamina-c-perspectiva-ambar", alt: "Perspectiva lateral del sérum Pomelo Tan Canela con reflejos dorados" },
     ],
+  },
+];
+
+export const BROCHURE_WHATSAPP = "573234154472";
+
+/** Productos del brochure para los que todavía no hay fotografías nuevas. */
+export const BROCHURE_2026_B: BrochureProduct[] = [
+  {
+    id: "p_hebe-contorno",
+    name: "Hebe",
+    subtitle: "Contorno de ojos",
+    description:
+      "Reduce la profundidad de las arrugas provocadas por la contracción de los músculos de la expresión facial. Con alto poder hidratante, reduce bolsas y ojeras por su alto contenido de cafeína. Aporta elasticidad e hidratación y posee efecto tensor.",
+    howTo: "",
+    ingredients: ing("🌿", "Ácido hialurónico", "Aloe vera", "Hamamelis", "Rosas", "Vin-uplift"),
+    page: {
+      short: "Contorno de ojos con efecto tensor que reduce bolsas y ojeras.",
+      benefits: ["Reduce arrugas de expresión", "Reduce bolsas y ojeras", "Aporta elasticidad e hidratación", "Efecto tensor"],
+    },
+    sizes: [{ label: "15 ml", price: 90000 }],
+    stockSize: "15 ml",
+    photos: [],
+  },
+  {
+    id: "p_fotoprotector-mineral",
+    name: "Fotoprotector mineral",
+    subtitle: "SPF 50+",
+    description:
+      "SPF 50+ que proporciona protección de amplio espectro contra los rayos UVA y UVB. Fórmula dermatológicamente comprobada y no irritante para los ojos, ideal para actividades al aire libre sin temor a irritaciones o lagrimeo.",
+    // Indicación previa que se conserva por seguridad: el brochure no trae modo de uso.
+    howTo: "Último paso de la rutina de día. Reaplica cada 2 o 3 horas de exposición.",
+    ingredients: ing("🌿", "Aloe vera", "Ácido hialurónico", "Aceite de cacao", "Aceite de cannabis", "Pepino", "Probióticos"),
+    page: {
+      short: "Protector solar mineral SPF 50+ de amplio espectro, no irritante para los ojos.",
+      benefits: ["Protección UVA y UVB", "Dermatológicamente comprobado", "No irrita los ojos"],
+    },
+    sizes: [{ label: "55 ml", price: 95000 }],
+    stockSize: "55 ml",
+    stockFrom: { "55 ml": "Natural" },
+    photos: [],
+  },
+  {
+    id: "p_crema-bronceadora",
+    name: "Crema bronceadora",
+    description: "Brinda un bronceado rápido o duradero según el modo de aplicación.",
+    howTo:
+      "Aplica una capa fina sobre la piel y deja absorber para maquillarla. Si deseas un bronceado prolongado, aplica 15 minutos antes de la exposición al sol y repite después de permanecer en el agua.",
+    ingredients: ing("🌿", "Aceite de ajonjolí", "Aceite Kaffe Bueno", "Aceite de naranja", "Aceite de zanahoria", "Mucílago de café", "Probióticos"),
+    page: {
+      short: "Bronceado rápido o duradero según cómo la apliques.",
+      benefits: ["Bronceado rápido", "Bronceado prolongado si se aplica antes del sol"],
+    },
+    sizes: [{ label: "125 ml", price: 65000 }],
+    stockSize: "125 ml",
+    stockFrom: { "125 ml": "120 g" },
+    photos: [],
   },
 ];

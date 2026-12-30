@@ -3,6 +3,15 @@
 Formato: [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/) · Versionado semántico del **código**.
 (El panel lleva además su propia versión de **contenido** —v1.0.x— que sube con cada cambio hecho desde Versiones.)
 
+## [0.5.1] · 2026-12-30 · Tienda más arriba y resto del brochure
+
+### Cambiado
+- En la portada la tienda queda justo después del banner principal.
+- Hebe, Fotoprotector mineral y Crema bronceadora usan precio, presentación e ingredientes del brochure (una sola presentación cada uno; desaparece «Con color»).
+- WhatsApp: +57 323 415 4472 en lugar del número de relleno.
+- «Tienda», en las páginas de producto, lleva a la tienda de la portada.
+- `package.json` es 0.5.1.
+
 ## [0.5.0] · 2026-12-29 · Brochure 2026 y página por producto
 
 ### Agregado

@@ -5,19 +5,25 @@
  */
 import "@/lib/load-env";
 import { prisma } from "@/lib/prisma";
-import { BROCHURE_2026 } from "@/lib/tancanela/brochure-2026";
+import { BROCHURE_2026, BROCHURE_2026_B, BROCHURE_WHATSAPP, type BrochureProduct } from "@/lib/tancanela/brochure-2026";
 
-const MARK = "brochure-2026";
+/** Cada tanda se aplica una sola vez. */
+const BATCHES: { mark: string; products: BrochureProduct[]; whatsapp?: string }[] = [
+  { mark: "brochure-2026", products: BROCHURE_2026 },
+  { mark: "brochure-2026-b", products: BROCHURE_2026_B, whatsapp: BROCHURE_WHATSAPP },
+];
+/** Número de relleno con el que se sembró la tienda. */
+const PLACEHOLDER = "573000000000";
 
-async function main() {
-  if (await prisma.catalogVersion.findFirst({ where: { label: MARK } })) {
-    console.log("Brochure 2026: ya estaba aplicado.");
+async function apply({ mark, products, whatsapp }: (typeof BATCHES)[number]) {
+  if (await prisma.catalogVersion.findFirst({ where: { label: mark } })) {
+    console.log(`${mark}: ya estaba aplicado.`);
     return;
   }
 
   await prisma.$transaction(
     async (tx) => {
-      for (const data of BROCHURE_2026) {
+      for (const data of products) {
         const current = await tx.product.findUnique({ where: { id: data.id }, include: { variants: true } });
         if (!current) {
           console.warn(`Brochure 2026: no existe ${data.id}, se omite.`);
@@ -27,6 +33,12 @@ async function main() {
         const slug = current.slug;
         const urls = data.photos.map((p) => `/assets/productos/${slug}/${p.file}.webp`);
         const hasSizes = data.sizes.length > 1;
+
+        // Varias presentaciones que pasan a ser una: se suma el inventario de las que correspondan.
+        const merged = !hasSizes && current.variants.length ? data.stockFrom?.[data.sizes[0].label] : undefined;
+        const mergedStock = current.variants
+          .filter((v) => Object.values(v.options as Record<string, string>).includes(merged ?? ""))
+          .reduce((total, v) => total + v.stock, 0);
 
         const stockFor = (label: string) => {
           const from = data.stockFrom?.[label];
@@ -49,10 +61,13 @@ async function main() {
 
         await tx.productVariant.deleteMany({ where: { productId: data.id } });
         if (variants.length) await tx.productVariant.createMany({ data: variants });
-        await tx.productImage.deleteMany({ where: { productId: data.id } });
-        await tx.productImage.createMany({
-          data: urls.map((url, sortOrder) => ({ productId: data.id, url, sortOrder })),
-        });
+        // Sin fotos nuevas se conservan las que ya tenga.
+        if (urls.length) {
+          await tx.productImage.deleteMany({ where: { productId: data.id } });
+          await tx.productImage.createMany({
+            data: urls.map((url, sortOrder) => ({ productId: data.id, url, sortOrder })),
+          });
+        }
 
         await tx.product.update({
           where: { id: data.id },
@@ -64,26 +79,41 @@ async function main() {
             comparePrice: null,
             description: data.description,
             howTo: data.howTo || null,
+            ...(merged ? { stock: mergedStock } : {}),
             ingredients: data.ingredients,
             attributes: hasSizes ? [{ name: "Tamaño", values: data.sizes.map((s) => s.label) }] : [],
             page: {
+              ...(current.page as object),
               ...data.page,
               // Con una sola presentación no hay selector: el contenido se muestra aparte.
               ...(hasSizes ? {} : { size: data.sizes[0].label }),
-              alts: Object.fromEntries(data.photos.map((p, i) => [urls[i], p.alt])),
+              ...(urls.length ? { alts: Object.fromEntries(data.photos.map((p, i) => [urls[i], p.alt])) } : {}),
             },
           },
         });
         console.log(`Brochure 2026: ${data.name} actualizado.`);
       }
 
+      if (whatsapp) {
+        const site = await tx.siteSettings.findUnique({ where: { id: 1 } });
+        const payload = (site?.data ?? {}) as { settings?: Record<string, unknown> };
+        if (payload.settings?.whatsapp === PLACEHOLDER) {
+          payload.settings.whatsapp = whatsapp;
+          await tx.siteSettings.update({ where: { id: 1 }, data: { data: payload as object } });
+        }
+      }
+
       const last = await tx.catalogVersion.aggregate({ _max: { number: true } });
       await tx.catalogVersion.create({
-        data: { number: (last._max.number ?? 0) + 1, label: MARK, summary: "Datos y fotografías del brochure 2026" },
+        data: { number: (last._max.number ?? 0) + 1, label: mark, summary: "Datos y fotografías del brochure 2026" },
       });
     },
     { timeout: 60000 },
   );
+}
+
+async function main() {
+  for (const batch of BATCHES) await apply(batch);
 }
 
 main()

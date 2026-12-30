@@ -152,7 +152,7 @@ export default function ProductView({ product, catalog, discounts, shipping, wha
       <header className="pp-nav">
         <a href="/" className="pp-logo">tancanela</a>
         <nav aria-label="Navegación principal">
-          <a href="/pared#tienda">Tienda</a>
+          <a href="/index2.html#tienda">Tienda</a>
           <button type="button" onClick={() => setOpen(true)}>
             Bolsa <span>{count}</span>
           </button>
