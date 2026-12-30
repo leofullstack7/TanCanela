@@ -22,6 +22,12 @@ services:
         sync: false
       - key: NEXT_PUBLIC_WHATSAPP_NUMBER
         value: "573000000000"
+      - key: RESEND_API_KEY
+        sync: false
+      - key: EMAIL_FROM
+        sync: false
+      - key: ORDER_NOTIFY_EMAIL
+        sync: false
       - key: NEXT_PUBLIC_SITE_URL
         fromService:
           type: web

@@ -593,9 +593,17 @@
           b.innerHTML = '<div class="grid g-2e"><div><div class="section-title" style="margin-top:0">Contacto</div>' + fld('WhatsApp (con indicativo, sin +)', 's.whatsapp', S.whatsapp) + fld('Mensaje inicial de WhatsApp', 's.whatsappMessage', S.whatsappMessage) + fld('Usuario de Instagram (sin @)', 's.instagram', S.instagram) + fld('Correo', 's.email', S.email) + fld('Dirección', 's.address', S.address) + fld('Horario', 's.hours', S.hours) + fld('Enlace de Google Maps', 's.mapsUrl', S.mapsUrl) + '</div>' +
             '<div><div class="section-title" style="margin-top:0">Envíos</div><div class="row">' + fld('Costo de envío (COP)', 's.shippingFlat', S.shippingFlat) + fld('Envío gratis desde (COP)', 's.freeShippingFrom', S.freeShippingFrom) + '</div>' +
             '<div class="section-title">Integraciones</div>' + fld('Endpoint de IA para Canela (opcional)', 's.aiEndpoint', S.aiEndpoint || '') + fld('Endpoint de envío de correos (opcional)', 's.emailEndpoint', S.emailEndpoint || '') + '<p class="muted" style="font-size:.78rem">Se configuran cuando el backend esté desplegado. Ver PENDIENTES.md.</p>' +
+            '<div class="section-title">Correos de pedido</div>' + fld('Correo que recibe los pedidos nuevos', 's.orderNotifyEmail', S.orderNotifyEmail || '') + fld('Datos para transferencia (se incluyen en el correo de quien compra)', 's.transferInfo', S.transferInfo || '', 4) + '<p class="muted" style="font-size:.78rem">Si dejas el correo vacío, los avisos llegan al configurado en el servidor o, si no hay, a “' + esc(S.email) + '”. Guarda los cambios antes de enviar la prueba.</p><button class="btn btn-ghost btn-sm" id="omtest">' + A.icon('mail') + ' Enviarme una prueba</button>' +
             '<div class="section-title">Seguridad</div>' + fld('Clave del panel', 's.adminPin', S.adminPin) + '</div></div>' + saveBtn();
         }
         var sv = $('#csave'); if (sv) sv.onclick = save;
+        var ot = $('#omtest'); if (ot) ot.onclick = function () {
+          ot.disabled = true;
+          fetch('/api/admin/email/test', { method: 'POST', credentials: 'include' })
+            .then(function (r) { return r.json().then(function (j) { if (!r.ok) throw new Error(j.error); A.toast('Prueba enviada a ' + esc(j.to) + ' ☀'); }); })
+            .catch(function (e) { A.toast('No se envió: ' + esc(e.message), 'error'); })
+            .then(function () { ot.disabled = false; });
+        };
       }
       function setPath(obj, path, val) { var ks = path.split('.'), o = obj; for (var i = 0; i < ks.length - 1; i++) o = o[ks[i]]; var last = ks[ks.length - 1]; var old = o[last]; o[last] = typeof old === 'number' ? (+val || 0) : val; }
       function collect() {

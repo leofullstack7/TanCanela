@@ -3,6 +3,16 @@
 Formato: [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/) · Versionado semántico del **código**.
 (El panel lleva además su propia versión de **contenido** —v1.0.x— que sube con cada cambio hecho desde Versiones.)
 
+## [0.6.0] · 2026-12-30 · Correos de pedido
+
+### Agregado
+- Cada compra envía dos correos: confirmación para quien compra y aviso para la tienda, con la identidad de Tan Canela (`lib/email/`).
+- Panel → Contenido → Ajustes → Correos de pedido: correo que recibe los pedidos, datos para transferencia y botón para enviarse una prueba.
+- Variable `ORDER_NOTIFY_EMAIL`, usada si el correo no se define en el panel.
+
+### Notas
+- Sin `RESEND_API_KEY` el pedido se guarda igual y el correo no sale. Un fallo del proveedor queda en los registros del servidor.
+
 ## [0.5.1] · 2026-12-30 · Tienda más arriba y resto del brochure
 
 ### Cambiado

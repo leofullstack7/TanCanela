@@ -49,7 +49,7 @@ export async function patchSitePayload(patch: Partial<SitePayload>): Promise<Sit
 }
 
 export function publicSettings(settings: Record<string, unknown>): Record<string, unknown> {
-  const { adminPin: _pin, ...rest } = settings;
+  const { adminPin: _pin, orderNotifyEmail: _notify, transferInfo: _transfer, ...rest } = settings;
   return {
     ...rest,
     aiEndpoint: typeof rest.aiEndpoint === "string" && rest.aiEndpoint ? rest.aiEndpoint : "/api/canela",

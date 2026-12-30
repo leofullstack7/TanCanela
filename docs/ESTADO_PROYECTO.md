@@ -1,7 +1,7 @@
 # Estado del proyecto · Tan Canela Web
 
 **Plan vendido:** Premium (3.000.000 COP) · **Desarrolla:** Zoryn Digital
-**Versión de código:** 0.4.2 (Next.js + PostgreSQL, patrón Four Sensations) · **Última actualización:** 26 dic 2026
+**Versión de código:** 0.6.0 (Next.js + PostgreSQL, patrón Four Sensations) · **Última actualización:** 30 dic 2026
 
 > Regla de trabajo: cada entrega nueva actualiza este archivo (estado por módulo) y agrega una entrada en `CHANGELOG.md`. Lo que dependa de credenciales o del cliente va en `PENDIENTES.md`.
 
@@ -35,6 +35,7 @@
 | Newsletter + footer con logo gigante | ✅ | Registra en CRM |
 | Burbuja de WhatsApp con 3 ondas | ✅ | Número en Ajustes |
 | Carrito (drawer, cantidades, barra de envío gratis, descuentos automáticos y por lote) | ✅ | |
+| Correos de pedido (confirmación y aviso a la tienda) | 🟡 | Listos; faltan `RESEND_API_KEY` y el dominio verificado |
 | Lista de deseos | ✅ | |
 | Pop-up de primera visita (nombre + correo → CRM → cupón) | ✅ | Configurable en Cupones |
 | Checkout 3 pasos (datos, envío/recoger, pago), cupones, validación de stock, confeti | ✅ | Pago en línea en **modo demostración** |

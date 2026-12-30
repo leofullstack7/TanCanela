@@ -36,11 +36,13 @@ Todo lo que necesita credenciales, cuentas o información de Tan Canela. Mientra
 
 ## 4. Envío de correos (email marketing y transaccionales)
 
-- [ ] Elegir proveedor: **Brevo** (plan gratis 300/día), **Resend** o **Amazon SES**.
+- [x] Proveedor: **Resend** (Brevo queda como alternativa si solo existe `BREVO_API_KEY`).
 - [ ] Dominio verificado (SPF, DKIM, DMARC) — requiere el **dominio** del cliente.
-- [ ] API key del proveedor (solo en el backend, nunca en el navegador).
+- [ ] En Render: `RESEND_API_KEY`, `EMAIL_FROM` (correo del dominio verificado) y `ORDER_NOTIFY_EMAIL`. Luego, probar desde Panel → Contenido → Ajustes.
 - [x] Endpoint `/api/admin/email` recibe `{ campaign, recipients[] }`. Sin llave, la campaña queda en cola.
-- [ ] Correos transaccionales: confirmación de pedido, pedido enviado, bienvenida con cupón.
+- [x] Correos transaccionales: confirmación de pedido y aviso a la tienda.
+- [ ] Correos transaccionales: pago confirmado, pedido enviado, bienvenida con cupón.
+- [ ] **Guardar en el panel borra pedidos recientes:** `db-sync` reemplaza todos los pedidos por los que el panel tenía al abrirse. Los que entran después se pierden al guardar cualquier cambio.
 - [ ] Enlace real de “Cancelar suscripción”.
 
 ## 5. IA de Canela
